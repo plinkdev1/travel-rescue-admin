@@ -3,6 +3,16 @@
 All notable changes to **Rebound — Admin & Merchant**. Format follows
 [Keep a Changelog](https://keepachangelog.com/); versioning is [SemVer](https://semver.org/).
 
+## [0.5.0] — 2026-06-13
+
+Deposit lifecycle in the reservation detail (E5).
+
+### Added
+- Reservation detail now shows the **deposit lifecycle**: active-provider + test/live + MoR badges, the
+  deposit state (held / captured / released), and **Capture deposit** alongside Release / Refund. All three
+  route through the tenant's single active provider via the backend adapter (`payments.lifecycle`,
+  `payments.captureDeposit`); double-settling a deposit is blocked.
+
 ## [0.4.0] — 2026-06-13
 
 Monetization + Audit log.

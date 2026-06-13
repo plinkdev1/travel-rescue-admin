@@ -18,8 +18,10 @@ export default function Reservations() {
   const rows = useQuery(api.admin.listReservations, {});
   const [selected, setSelected] = useState<string | null>(null);
   const detail = useQuery(api.admin.getReservation, selected ? { reservationId: selected } : "skip");
+  const lifecycle = useQuery(api.payments.lifecycle, selected ? { reservationId: selected } : "skip");
   const refund = useMutation(api.admin.refundReservation);
   const release = useMutation(api.admin.releaseDeposit);
+  const capture = useMutation(api.payments.captureDeposit);
 
   return (
     <>
@@ -72,6 +74,33 @@ export default function Reservations() {
                   <Row label="Total" value={formatMoney(detail.totalMinor, detail.currency)} />
                   <Row label="Deposit" value={formatMoney(detail.depositMinor, detail.currency)} />
                 </div>
+
+                {lifecycle ? (
+                  <div className="rounded-tile border border-line p-3 text-sm">
+                    <div className="mb-2 flex items-center justify-between">
+                      <span className="text-xs font-bold uppercase tracking-wide text-subtle">Payments</span>
+                      <span className="flex items-center gap-1.5">
+                        <Badge tone="plum">{lifecycle.provider}</Badge>
+                        <Badge tone={lifecycle.mode === "live" ? "success" : "neutral"}>
+                          {lifecycle.mode === "live" ? "Live" : "Test mode"}
+                        </Badge>
+                        {lifecycle.merchantOfRecord ? <Badge tone="neutral">MoR</Badge> : null}
+                      </span>
+                    </div>
+                    <Row
+                      label="Deposit state"
+                      value={
+                        lifecycle.depositState === "held"
+                          ? "Held (refundable)"
+                          : lifecycle.depositState === "captured"
+                            ? "Captured"
+                            : lifecycle.depositState === "released"
+                              ? "Released"
+                              : "—"
+                      }
+                    />
+                  </div>
+                ) : null}
                 <div>
                   <p className="mb-2 text-xs font-bold uppercase tracking-wide text-subtle">Payment ledger</p>
                   <div className="space-y-1">
@@ -84,8 +113,21 @@ export default function Reservations() {
                   </div>
                 </div>
                 <div className="flex flex-wrap gap-2 pt-2">
-                  <Button size="sm" variant="secondary" disabled={!actorUserId} onClick={() => release({ actorUserId, reservationId: detail._id })}>
+                  <Button
+                    size="sm"
+                    variant="secondary"
+                    disabled={!actorUserId || (lifecycle ? lifecycle.depositState !== "held" : false)}
+                    onClick={() => release({ actorUserId, reservationId: detail._id })}
+                  >
                     Release deposit
+                  </Button>
+                  <Button
+                    size="sm"
+                    variant="secondary"
+                    disabled={!actorUserId || (lifecycle ? lifecycle.depositState !== "held" : false)}
+                    onClick={() => capture({ actorUserId, reservationId: detail._id })}
+                  >
+                    Capture deposit
                   </Button>
                   <Button size="sm" variant="danger" disabled={!actorUserId} onClick={() => refund({ actorUserId, reservationId: detail._id })}>
                     Refund

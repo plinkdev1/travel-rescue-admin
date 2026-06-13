@@ -3,6 +3,17 @@
 All notable changes to **Rebound — Admin & Merchant**. Format follows
 [Keep a Changelog](https://keepachangelog.com/); versioning is [SemVer](https://semver.org/).
 
+## [0.4.0] — 2026-06-13
+
+Monetization + Audit log.
+
+### Added
+- **Monetization** page — discount codes, referrals and subscriptions (Lemon Squeezy capabilities),
+  with the provider's subscription/discount/referral flags.
+- **Audit log** page — every privileged action (refunds, provider switches, integration/key edits,
+  region toggles, role saves…), attributable + timestamped. Backed by `admin.listMonetization` /
+  `admin.listAuditLogs`.
+
 ## [0.3.0] — 2026-06-13
 
 Internationalization — 16 languages.

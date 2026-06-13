@@ -12,10 +12,12 @@ const NAV: { href: string; tkey: string; icon: IconName }[] = [
   { href: "/integrations", tkey: "aIntegrations", icon: "key" },
   { href: "/payments", tkey: "aPayments", icon: "card" },
   { href: "/fees", tkey: "aFees", icon: "coins" },
+  { href: "/monetization", tkey: "aMonetization", icon: "tag" },
   { href: "/providers", tkey: "aProviders", icon: "users" },
   { href: "/white-label", tkey: "aWhiteLabel", icon: "palette" },
   { href: "/markets", tkey: "aMarkets", icon: "globe" },
   { href: "/roles", tkey: "aRoles", icon: "shield" },
+  { href: "/audit", tkey: "aAudit", icon: "history" },
 ];
 
 export function Sidebar() {

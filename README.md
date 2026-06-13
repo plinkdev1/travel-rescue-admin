@@ -42,6 +42,8 @@ multi-tenant, white-label platform. Full product context lives in the canonical 
 | ![Providers](./docs/screenshots/06-providers.png) | ![White-label](./docs/screenshots/07-white-label.png) |
 | **Markets — countries + geofenced regions** | **Roles & access (RBAC)** |
 | ![Markets](./docs/screenshots/08-markets.png) | ![Roles](./docs/screenshots/09-roles.png) |
+| **Monetization (discounts · referrals · subs)** | **Audit log** |
+| ![Monetization](./docs/screenshots/10-monetization.png) | ![Audit](./docs/screenshots/11-audit.png) |
 
 ## Features (live)
 
@@ -51,6 +53,8 @@ multi-tenant, white-label platform. Full product context lives in the canonical 
 - 💰 **Payments (E5)** — pick the active provider: **Lemon Squeezy (Merchant of Record)** / Stripe / PayPal. **Exactly one active per tenant** — switching disables the others (no duplicate payouts).
 - 🪙 **Fees & payouts (E11)** — set the cut for every role (handler / returner / driver legs / storage / servicer / platform / brand) as **% (bps) or flat**, with a live payouts ledger. Backs the multi-party economy in [`ECOSYSTEM-FLOWS.md`](https://github.com/plinkdev1/travel-rescue-customer/blob/main/docs/ECOSYSTEM-FLOWS.md).
 - 👥 **Providers (E10)** — directory of **spots / agents / drivers / servicers** with capabilities, ratings and status.
+- 🏷️ **Monetization (E5/E11)** — discount codes, referrals & subscriptions (the Lemon Squeezy capability set).
+- 🧾 **Audit log** — every privileged action, attributable + timestamped.
 - 🌐 **16 languages** — sidebar language picker (persists; Arabic RTL-aware) with localized navigation.
 - 🎨 **White-label (E1)** — edit brand tokens (colours, button shape) with a live preview; writes to `tenants.theme`, and the apps reskin at runtime.
 - 🌍 **Markets (E8)** — toggle countries on/off and add cities/regions with **polygonal geofences** on demand.

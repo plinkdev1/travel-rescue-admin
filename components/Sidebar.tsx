@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useActor } from "@/app/providers";
 import { useT } from "@/lib/i18n";
-import { Icon, type IconName, Badge } from "./ui";
+import { Icon, type IconName } from "./ui";
 
 const NAV: { href: string; tkey: string; icon: IconName }[] = [
   { href: "/", tkey: "aOverview", icon: "grid" },
@@ -22,7 +22,7 @@ const NAV: { href: string; tkey: string; icon: IconName }[] = [
 
 export function Sidebar() {
   const pathname = usePathname();
-  const { adminName, loading } = useActor();
+  const { adminName, loading, signOut } = useActor();
   const { t: tr, locale, setLocale, locales } = useT();
   return (
     <aside className="flex w-64 shrink-0 flex-col border-r border-line bg-white">
@@ -75,7 +75,14 @@ export function Sidebar() {
             <p className="truncate text-sm font-bold text-ink">{loading ? "…" : adminName ?? "Admin"}</p>
             <p className="text-xs text-subtle">Signed in</p>
           </div>
-          <Badge tone="plum">Demo</Badge>
+          <button
+            onClick={signOut}
+            title="Sign out"
+            className="flex h-8 w-8 items-center justify-center rounded-pill text-subtle transition hover:bg-canvas hover:text-ink"
+            aria-label="Sign out"
+          >
+            <Icon name="logout" size={18} />
+          </button>
         </div>
       </div>
     </aside>

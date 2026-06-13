@@ -3,6 +3,17 @@
 All notable changes to **Rebound — Admin & Merchant**. Format follows
 [Keep a Changelog](https://keepachangelog.com/); versioning is [SemVer](https://semver.org/).
 
+## [0.7.0] — 2026-06-13
+
+Real session sign-in for the console (Convex Auth groundfloor).
+
+### Added
+- The console is now **session-gated**: a branded sign-in screen (`Continue as demo admin` or staff email
+  via `auth.signInStaff`) issues a real bearer session; `ActorGate` resolves the actor from
+  `auth.currentUser` (token persisted in `localStorage`) and requires a privileged role (admin/merchant) —
+  RBAC still enforces every function server-side. **Sign out** from the sidebar invalidates the session.
+- Replaces the demo-actor shortcut, so RBAC is tied to an actual signed-in actor. New `00-signin` screenshot.
+
 ## [0.6.0] — 2026-06-13
 
 Multi-party payout ledger + manual settle (E11).

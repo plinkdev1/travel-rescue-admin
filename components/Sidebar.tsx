@@ -3,23 +3,25 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useActor } from "@/app/providers";
+import { useT } from "@/lib/i18n";
 import { Icon, type IconName, Badge } from "./ui";
 
-const NAV: { href: string; label: string; icon: IconName }[] = [
-  { href: "/", label: "Overview", icon: "grid" },
-  { href: "/reservations", label: "Reservations", icon: "receipt" },
-  { href: "/integrations", label: "Integrations", icon: "key" },
-  { href: "/payments", label: "Payments", icon: "card" },
-  { href: "/fees", label: "Fees & payouts", icon: "coins" },
-  { href: "/providers", label: "Providers", icon: "users" },
-  { href: "/white-label", label: "White-label", icon: "palette" },
-  { href: "/markets", label: "Markets", icon: "globe" },
-  { href: "/roles", label: "Roles & access", icon: "shield" },
+const NAV: { href: string; tkey: string; icon: IconName }[] = [
+  { href: "/", tkey: "aOverview", icon: "grid" },
+  { href: "/reservations", tkey: "aReservations", icon: "receipt" },
+  { href: "/integrations", tkey: "aIntegrations", icon: "key" },
+  { href: "/payments", tkey: "aPayments", icon: "card" },
+  { href: "/fees", tkey: "aFees", icon: "coins" },
+  { href: "/providers", tkey: "aProviders", icon: "users" },
+  { href: "/white-label", tkey: "aWhiteLabel", icon: "palette" },
+  { href: "/markets", tkey: "aMarkets", icon: "globe" },
+  { href: "/roles", tkey: "aRoles", icon: "shield" },
 ];
 
 export function Sidebar() {
   const pathname = usePathname();
   const { adminName, loading } = useActor();
+  const { t: tr, locale, setLocale, locales } = useT();
   return (
     <aside className="flex w-64 shrink-0 flex-col border-r border-line bg-white">
       <div className="flex items-center gap-2.5 px-6 py-6">
@@ -44,13 +46,25 @@ export function Sidebar() {
               }`}
             >
               <Icon name={item.icon} size={20} />
-              {item.label}
+              {tr(item.tkey as never)}
             </Link>
           );
         })}
       </nav>
 
       <div className="border-t border-line p-4">
+        <select
+          value={locale}
+          onChange={(e) => setLocale(e.target.value)}
+          className="mb-3 w-full rounded-tile border border-line bg-canvas px-2 py-2 text-sm font-semibold text-ink"
+          aria-label="Language"
+        >
+          {locales.map((l) => (
+            <option key={l.code} value={l.code}>
+              {l.name} · {l.english}
+            </option>
+          ))}
+        </select>
         <div className="flex items-center gap-3">
           <div className="flex h-9 w-9 items-center justify-center rounded-pill bg-lavender text-sm font-bold text-plum">
             {(adminName ?? "A").slice(0, 1)}

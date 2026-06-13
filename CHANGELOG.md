@@ -3,6 +3,14 @@
 All notable changes to **Rebound — Admin & Merchant**. Format follows
 [Keep a Changelog](https://keepachangelog.com/); versioning is [SemVer](https://semver.org/).
 
+## [0.3.0] — 2026-06-13
+
+Internationalization — 16 languages.
+
+### Added
+- Vendored `@rebound/i18n` (16 locales) + an `I18nProvider` and `useT()`; a **language picker in the
+  sidebar** (persists to localStorage, flips `dir` for Arabic RTL) and localized navigation.
+
 ## [0.2.0] — 2026-06-13
 
 Multi-party economy controls (E10/E11).

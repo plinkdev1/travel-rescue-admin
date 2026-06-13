@@ -1,0 +1,69 @@
+"use client";
+
+import { useQuery } from "convex/react";
+import { api } from "@/lib/api";
+import { PageHeader, StatCard, Card, Badge, Spinner } from "@/components/ui";
+import { formatMoney, STATUS_LABEL } from "@/lib/format";
+
+export default function Overview() {
+  const o = useQuery(api.admin.overview, {});
+
+  return (
+    <>
+      <PageHeader title="Overview" subtitle="Live snapshot of the Rebound platform" />
+      {!o ? (
+        <Spinner />
+      ) : (
+        <div className="space-y-6 p-8">
+          <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
+            <StatCard label="Reservations" value={o.reservationsTotal} sub={`${o.activeReservations} active now`} />
+            <StatCard
+              label="Revenue"
+              value={o.revenueByCurrency.length ? formatMoney(o.revenueByCurrency[0].amountMinor, o.revenueByCurrency[0].currency) : "—"}
+              sub={o.revenueByCurrency.map((r: any) => formatMoney(r.amountMinor, r.currency)).join(" · ")}
+            />
+            <StatCard label="Spots" value={o.counts.spots} sub={`${o.counts.regions} regions`} />
+            <StatCard label="Customers" value={o.counts.users} sub={`${o.counts.brands} brands`} />
+          </div>
+
+          <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
+            <Card className="p-6 lg:col-span-2">
+              <h2 className="mb-4 text-lg font-extrabold text-ink">Reservations by status</h2>
+              <div className="space-y-3">
+                {Object.entries(o.byStatus).map(([status, count]) => {
+                  const max = Math.max(...Object.values(o.byStatus as Record<string, number>));
+                  return (
+                    <div key={status} className="flex items-center gap-3">
+                      <span className="w-32 text-sm font-semibold text-subtle">{STATUS_LABEL[status] ?? status}</span>
+                      <div className="h-3 flex-1 rounded-pill bg-canvas">
+                        <div className="h-3 rounded-pill bg-brand-cta" style={{ width: `${(Number(count) / max) * 100}%` }} />
+                      </div>
+                      <span className="w-6 text-right text-sm font-bold text-ink">{Number(count)}</span>
+                    </div>
+                  );
+                })}
+              </div>
+            </Card>
+
+            <Card className="p-6">
+              <h2 className="mb-4 text-lg font-extrabold text-ink">Payments</h2>
+              <p className="text-sm text-subtle">Active provider</p>
+              <div className="mt-1 flex items-center gap-2">
+                <span className="text-xl font-extrabold capitalize text-ink">{o.provider}</span>
+                {o.merchantOfRecord ? <Badge tone="success">Merchant of Record</Badge> : <Badge tone="brand">Direct</Badge>}
+              </div>
+              <div className="mt-5 border-t border-line pt-4">
+                <p className="text-sm text-subtle">Refundable deposits held</p>
+                <p className="mt-1 text-2xl font-extrabold text-ink">
+                  {o.depositsHeldByCurrency.length
+                    ? o.depositsHeldByCurrency.map((d: any) => formatMoney(d.amountMinor, d.currency)).join(" · ")
+                    : "—"}
+                </p>
+              </div>
+            </Card>
+          </div>
+        </div>
+      )}
+    </>
+  );
+}

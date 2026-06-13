@@ -5,62 +5,81 @@
 ### Run the entire Rebound ecosystem from one role-gated web console.
 
 Platform operations **and** the brand/merchant portal: KPIs, reservations & money management,
-catalogue, white-label theming, payments configuration, API-key management, geofenced
-markets, RBAC, guided-tour authoring, and merchant analytics.
+white-label theming, payments configuration, API-key management, geofenced markets, and RBAC.
 
-![Status](https://img.shields.io/badge/status-Phase%204%20(planned)-6E7079)
+![Status](https://img.shields.io/badge/status-Phase%204%20%E2%80%94%20live%20console-5B52F0)
 ![Platform](https://img.shields.io/badge/platform-Next.js%20App%20Router-000000)
-![UI](https://img.shields.io/badge/ui-Tailwind%20%2B%20shadcn%2Fui-38BDF8)
+![UI](https://img.shields.io/badge/ui-Tailwind%20CSS-38BDF8)
 ![Backend](https://img.shields.io/badge/backend-Convex%20(shared)-4F46E5)
 ![Payments](https://img.shields.io/badge/payments-Lemon%20Squeezy%20(MoR)-FFC233)
+![RBAC](https://img.shields.io/badge/RBAC-server--enforced-1E8A5F)
 
 </div>
 
-> **Satellite app.** This repo is a type-safe client of the **Convex backend owned by
+> **Satellite app.** This repo is a client of the **Convex backend owned by
 > [`travel-rescue-customer`](https://github.com/plinkdev1/travel-rescue-customer)** (canonical).
-> It consumes the published `@rebound/api` + `@rebound/ui`. One web app, **role-gated**:
-> `admin` sees everything; `merchant` sees only their brand.
+> One web app, **role-gated**: `admin` sees everything; `merchant` sees only their brand. Every
+> privileged action is enforced **server-side** via the backend's RBAC (`requireActor` + `lib/rbac`).
 
 ## What is Rebound?
 
-The **inverse of Bounce** — on-demand rental of pre-packed emergency "rescue kit" bags. This
-console is the back office for the whole multi-tenant, white-label platform. See the canonical
-repo for full product context.
+The **inverse of Bounce** — on-demand rental of pre-packed emergency "rescue kit" bags for
+travellers who lose access to their belongings. This console is the back office for the whole
+multi-tenant, white-label platform. Full product context lives in the canonical repo.
 
-## The ecosystem
+## Screenshots
 
-| App | Persona | Platform | Repo |
-|-----|---------|----------|------|
-| Customer | Traveller in need | Expo | `travel-rescue-customer` *(canonical — owns Convex)* |
-| Partner | Spot staff / agents | Expo | `travel-rescue-partner` |
-| **Admin + Merchant** | **Ops + brand partners** | **Next.js** | **this repo** |
+> Captured from the running console against the **live seeded Convex backend** (real data).
 
-## Planned features
+![Overview](./docs/screenshots/01-overview.png)
 
-**Admin**
-- 📊 **Overview KPIs** — active reservations, GMV, deposit exposure, tier utilisation, ratings
-- 🧾 **Reservations** — searchable table + detail: refund, capture/release deposit, override status, open dispute
-- 🏪 **CRUD** — spots, tiers, catalogue (items/variations/sponsored flags), brands
-- 🌍 **Markets** — add countries (on/off toggles) + cities/regions with **polygonal geofences** on demand
-- 🔑 **Integrations** — enter all third-party API keys (payments, maps, email, push, AI) — no code edits
-- 💰 **Payments** — select the active provider (**Lemon Squeezy MoR** / Stripe / PayPal, mutually exclusive); subscriptions, discount codes, referrals
-- 🎨 **White-label editor** — colours, type, button shape, logo/icon/splash/favicon per tenant
-- 🧭 **Guided-tour authoring** + onboarding content · 📝 reviews moderation · 💸 payouts · 🧮 audit logs
-- 🔐 **Full RBAC** — system + custom roles, enforced server-side
+| Reservations + money actions | Integrations (your API keys) |
+|:---:|:---:|
+| ![Reservations](./docs/screenshots/02-reservations.png) | ![Integrations](./docs/screenshots/03-integrations.png) |
+| **Payments — single active provider** | **White-label theme editor** |
+| ![Payments](./docs/screenshots/04-payments.png) | ![White-label](./docs/screenshots/05-white-label.png) |
+| **Markets — countries + geofenced regions** | **Roles & access (RBAC)** |
+| ![Markets](./docs/screenshots/06-markets.png) | ![Roles](./docs/screenshots/07-roles.png) |
 
-**Merchant portal** (brand role)
-- Brand profile & partnership terms · catalogue contribution (items/variations/stock) · tier placement · **sponsored-item analytics** · payout statements
+## Features (live)
+
+- 📊 **Overview KPIs** — reservations, revenue (multi-currency), spots/regions, deposit exposure, active provider.
+- 🧾 **Reservations** — table + detail with **refund**, **release deposit**, and **status override** (state-machine checked), full payment ledger.
+- 🔑 **Integrations (E6)** — enter your own API keys (payments, maps, email, push, AI). Secrets are **encrypted at rest** and never returned to the browser. No code, no redeploy.
+- 💰 **Payments (E5)** — pick the active provider: **Lemon Squeezy (Merchant of Record)** / Stripe / PayPal. **Exactly one active per tenant** — switching disables the others (no duplicate payouts).
+- 🎨 **White-label (E1)** — edit brand tokens (colours, button shape) with a live preview; writes to `tenants.theme`, and the apps reskin at runtime.
+- 🌍 **Markets (E8)** — toggle countries on/off and add cities/regions with **polygonal geofences** on demand.
+- 🔐 **Roles & access (E4)** — system roles + tenant-defined custom roles with a permission catalogue; enforced server-side on every mutation.
 
 ## Tech stack
 
-Next.js App Router · Tailwind CSS + shadcn/ui · Convex (shared, real-time) ·
-`@rebound/api` (typed client) · `@rebound/ui` (shared design tokens) · Recharts (analytics).
+Next.js App Router · Tailwind CSS (Rebound tokens) · Convex (`convex/react`, shared real-time
+backend) · TypeScript. The satellite will consume the published `@rebound/api` for end-to-end
+type-safety once it ships (Phase 4 finalise); today it calls the shared deployment by reference.
 
-## Status
+## Getting started
 
-⏳ **Phase 4** in the [ecosystem roadmap](https://github.com/plinkdev1/travel-rescue-customer/blob/main/ROADMAP.md).
-Built after the customer app + shared backend, once `@rebound/api` is published.
-UI screenshots will be added here per release.
+```bash
+# 1) Start the canonical backend (from the travel-rescue-customer repo):
+#    CONVEX_AGENT_MODE=anonymous pnpm --filter @rebound/backend dev   # serves http://127.0.0.1:3210
+#    pnpm --filter @rebound/backend seed
+
+# 2) Run the console (this repo):
+pnpm install
+NEXT_PUBLIC_CONVEX_URL=http://127.0.0.1:3210 pnpm dev   # http://localhost:3000
+```
+
+Sign-in is demo-mode (resolves the seeded `admin` user) until Convex Auth lands; the RBAC checks
+behind every action are already real.
+
+## Scripts
+
+| Command | Description |
+|---------|-------------|
+| `pnpm dev` | Run the console (Next dev server) |
+| `pnpm build` | Production build |
+| `pnpm typecheck` | `tsc --noEmit` |
+| `pnpm release` | Build a versioned source ZIP into `releases/` |
 
 ## License
 

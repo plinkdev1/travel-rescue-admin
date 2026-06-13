@@ -19,9 +19,12 @@ export default function Reservations() {
   const [selected, setSelected] = useState<string | null>(null);
   const detail = useQuery(api.admin.getReservation, selected ? { reservationId: selected } : "skip");
   const lifecycle = useQuery(api.payments.lifecycle, selected ? { reservationId: selected } : "skip");
+  const payouts = useQuery(api.payouts.listForReservation, selected ? { reservationId: selected } : "skip");
   const refund = useMutation(api.admin.refundReservation);
   const release = useMutation(api.admin.releaseDeposit);
   const capture = useMutation(api.payments.captureDeposit);
+  const settle = useMutation(api.payouts.settle);
+  const settleable = detail ? ["returned", "completed", "disputed"].includes(detail.status) : false;
 
   return (
     <>
@@ -110,6 +113,37 @@ export default function Reservations() {
                         <span className="font-semibold text-ink">{formatMoney(p.amountMinor, p.currency)} · {p.status}</span>
                       </div>
                     ))}
+                  </div>
+                </div>
+
+                <div>
+                  <div className="mb-2 flex items-center justify-between">
+                    <p className="text-xs font-bold uppercase tracking-wide text-subtle">Provider payouts</p>
+                    <Button
+                      size="sm"
+                      variant="secondary"
+                      disabled={!actorUserId || !settleable}
+                      onClick={() => settle({ actorUserId, reservationId: detail._id })}
+                    >
+                      Settle parties
+                    </Button>
+                  </div>
+                  <div className="space-y-1">
+                    {payouts && payouts.length > 0 ? (
+                      payouts.map((p: any) => (
+                        <div key={p._id} className="flex justify-between text-sm">
+                          <span className="text-subtle">
+                            <span className="font-semibold capitalize text-ink">{p.role}</span>
+                            {p.payeeName ? ` · ${p.payeeName}` : ""}
+                          </span>
+                          <span className="font-semibold text-ink">{formatMoney(p.amountMinor, p.currency)} · {p.status}</span>
+                        </div>
+                      ))
+                    ) : (
+                      <p className="text-sm text-subtle">
+                        {settleable ? "No payouts yet — settle to split the rental across parties." : "Payouts generate when the order is returned/completed."}
+                      </p>
+                    )}
                   </div>
                 </div>
                 <div className="flex flex-wrap gap-2 pt-2">

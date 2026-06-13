@@ -3,6 +3,16 @@
 All notable changes to **Rebound — Admin & Merchant**. Format follows
 [Keep a Changelog](https://keepachangelog.com/); versioning is [SemVer](https://semver.org/).
 
+## [0.6.0] — 2026-06-13
+
+Multi-party payout ledger + manual settle (E11).
+
+### Added
+- Reservation detail now shows the **Provider payouts** ledger — handler / returner / storage / delivery /
+  pickup / servicer with payee name, amount and status (`payouts.listForReservation`) — and a **"Settle
+  parties"** action (`payouts.settle`, enabled for returned/completed/disputed orders) that splits the
+  rental across the static parties via the fee engine. Completes the E11 loop in the console.
+
 ## [0.5.0] — 2026-06-13
 
 Deposit lifecycle in the reservation detail (E5).

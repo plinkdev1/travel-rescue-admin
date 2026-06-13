@@ -6,7 +6,8 @@ import React from "react";
 
 export type IconName =
   | "grid" | "receipt" | "key" | "card" | "palette" | "globe" | "shield"
-  | "check" | "x" | "plus" | "chevron" | "logout" | "bag" | "spark" | "lock";
+  | "check" | "x" | "plus" | "chevron" | "logout" | "bag" | "spark" | "lock"
+  | "coins" | "users";
 
 const PATHS: Record<IconName, React.ReactNode> = {
   grid: <><rect x="3" y="3" width="7" height="7" rx="1.5" /><rect x="14" y="3" width="7" height="7" rx="1.5" /><rect x="3" y="14" width="7" height="7" rx="1.5" /><rect x="14" y="14" width="7" height="7" rx="1.5" /></>,
@@ -24,6 +25,8 @@ const PATHS: Record<IconName, React.ReactNode> = {
   bag: <><path d="M6 8h12l-1 12H7L6 8z" /><path d="M9 8a3 3 0 0 1 6 0" /></>,
   spark: <path d="M12 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2 2-6z" />,
   lock: <><rect x="5" y="11" width="14" height="9" rx="2" /><path d="M8 11V8a4 4 0 0 1 8 0v3" /></>,
+  coins: <><ellipse cx="9" cy="7" rx="6" ry="3" /><path d="M3 7v5c0 1.7 2.7 3 6 3s6-1.3 6-3V7" /><path d="M9 15v2c0 1.7 2.7 3 6 3s6-1.3 6-3v-5c0-1.4-1.9-2.6-4.5-2.9" /></>,
+  users: <><circle cx="9" cy="8" r="3" /><path d="M3 20c0-3.3 2.7-5 6-5s6 1.7 6 5" /><path d="M16 5.5a3 3 0 0 1 0 5M21 20c0-2.3-1.2-3.9-3-4.6" /></>,
 };
 
 export function Icon({ name, size = 20 }: { name: IconName; size?: number }) {

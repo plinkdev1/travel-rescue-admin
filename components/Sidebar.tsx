@@ -10,6 +10,8 @@ const NAV: { href: string; label: string; icon: IconName }[] = [
   { href: "/reservations", label: "Reservations", icon: "receipt" },
   { href: "/integrations", label: "Integrations", icon: "key" },
   { href: "/payments", label: "Payments", icon: "card" },
+  { href: "/fees", label: "Fees & payouts", icon: "coins" },
+  { href: "/providers", label: "Providers", icon: "users" },
   { href: "/white-label", label: "White-label", icon: "palette" },
   { href: "/markets", label: "Markets", icon: "globe" },
   { href: "/roles", label: "Roles & access", icon: "shield" },

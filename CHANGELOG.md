@@ -3,6 +3,17 @@
 All notable changes to **Rebound — Admin & Merchant**. Format follows
 [Keep a Changelog](https://keepachangelog.com/); versioning is [SemVer](https://semver.org/).
 
+## [0.2.0] — 2026-06-13
+
+Multi-party economy controls (E10/E11).
+
+### Added
+- **Fees & payouts** page — edit every role's cut (handler / returner / driver delivery + pickup /
+  storage / servicer / platform commission / brand share) as bps or flat, with a live payouts ledger
+  + totals by role.
+- **Providers** page — directory of spots / agents / drivers / servicers with capabilities, ratings, status.
+- Two new sidebar sections + icons; 9 screenshots refreshed from the live backend.
+
 ## [0.1.0] — 2026-06-13
 
 First live console (Phase 4) against the canonical Convex backend.

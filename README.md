@@ -36,10 +36,12 @@ multi-tenant, white-label platform. Full product context lives in the canonical 
 | Reservations + money actions | Integrations (your API keys) |
 |:---:|:---:|
 | ![Reservations](./docs/screenshots/02-reservations.png) | ![Integrations](./docs/screenshots/03-integrations.png) |
-| **Payments — single active provider** | **White-label theme editor** |
-| ![Payments](./docs/screenshots/04-payments.png) | ![White-label](./docs/screenshots/05-white-label.png) |
+| **Payments — single active provider** | **Fees & payouts (multi-party splits)** |
+| ![Payments](./docs/screenshots/04-payments.png) | ![Fees](./docs/screenshots/05-fees.png) |
+| **Providers (spot/agent/driver/servicer)** | **White-label theme editor** |
+| ![Providers](./docs/screenshots/06-providers.png) | ![White-label](./docs/screenshots/07-white-label.png) |
 | **Markets — countries + geofenced regions** | **Roles & access (RBAC)** |
-| ![Markets](./docs/screenshots/06-markets.png) | ![Roles](./docs/screenshots/07-roles.png) |
+| ![Markets](./docs/screenshots/08-markets.png) | ![Roles](./docs/screenshots/09-roles.png) |
 
 ## Features (live)
 
@@ -47,6 +49,8 @@ multi-tenant, white-label platform. Full product context lives in the canonical 
 - 🧾 **Reservations** — table + detail with **refund**, **release deposit**, and **status override** (state-machine checked), full payment ledger.
 - 🔑 **Integrations (E6)** — enter your own API keys (payments, maps, email, push, AI). Secrets are **encrypted at rest** and never returned to the browser. No code, no redeploy.
 - 💰 **Payments (E5)** — pick the active provider: **Lemon Squeezy (Merchant of Record)** / Stripe / PayPal. **Exactly one active per tenant** — switching disables the others (no duplicate payouts).
+- 🪙 **Fees & payouts (E11)** — set the cut for every role (handler / returner / driver legs / storage / servicer / platform / brand) as **% (bps) or flat**, with a live payouts ledger. Backs the multi-party economy in [`ECOSYSTEM-FLOWS.md`](https://github.com/plinkdev1/travel-rescue-customer/blob/main/docs/ECOSYSTEM-FLOWS.md).
+- 👥 **Providers (E10)** — directory of **spots / agents / drivers / servicers** with capabilities, ratings and status.
 - 🎨 **White-label (E1)** — edit brand tokens (colours, button shape) with a live preview; writes to `tenants.theme`, and the apps reskin at runtime.
 - 🌍 **Markets (E8)** — toggle countries on/off and add cities/regions with **polygonal geofences** on demand.
 - 🔐 **Roles & access (E4)** — system roles + tenant-defined custom roles with a permission catalogue; enforced server-side on every mutation.

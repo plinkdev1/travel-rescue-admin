@@ -16,6 +16,7 @@ type Actor = {
   actorUserId?: string;
   adminName?: string;
   roles?: string[];
+  permissions?: string[];
   loading: boolean;
   signOut: () => void;
 };
@@ -143,7 +144,7 @@ function ActorGate({ children }: { children: React.ReactNode }) {
     return <AdminSignIn onToken={persist} notice={me ? "That account isn't a console user." : undefined} />;
   }
 
-  const value: Actor = { actorUserId: me._id, adminName: me.name, roles: me.roles, loading: false, signOut };
+  const value: Actor = { actorUserId: me._id, adminName: me.name, roles: me.roles, permissions: me.permissions ?? [], loading: false, signOut };
   return <ActorContext.Provider value={value}>{children}</ActorContext.Provider>;
 }
 

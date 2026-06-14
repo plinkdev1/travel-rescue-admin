@@ -3,6 +3,17 @@
 All notable changes to **Rebound — Admin & Merchant**. Format follows
 [Keep a Changelog](https://keepachangelog.com/); versioning is [SemVer](https://semver.org/).
 
+## [0.9.0] — 2026-06-14
+
+Merchant/brand portal + permission-scoped console.
+
+### Added
+- A **Brand portal** page for the merchant persona: sponsored analytics (placements, tiers featured,
+  revenue share), owned brands, and contributed catalogue items — backed by `admin.brandPortal`.
+- The **sidebar is now permission-scoped**: each nav item declares the permission it needs and is hidden
+  when the signed-in actor lacks it (a merchant sees only Brand portal). Uses the `permissions` hint from
+  `auth.currentUser`; the server still enforces every action. `aBrand` i18n key.
+
 ## [0.8.0] — 2026-06-14
 
 Users & access — account provisioning (no self-signup).

@@ -6,25 +6,32 @@ import { useActor } from "@/app/providers";
 import { useT } from "@/lib/i18n";
 import { Icon, type IconName } from "./ui";
 
-const NAV: { href: string; tkey: string; icon: IconName }[] = [
-  { href: "/", tkey: "aOverview", icon: "grid" },
-  { href: "/reservations", tkey: "aReservations", icon: "receipt" },
-  { href: "/integrations", tkey: "aIntegrations", icon: "key" },
-  { href: "/payments", tkey: "aPayments", icon: "card" },
-  { href: "/fees", tkey: "aFees", icon: "coins" },
-  { href: "/monetization", tkey: "aMonetization", icon: "tag" },
-  { href: "/providers", tkey: "aProviders", icon: "users" },
-  { href: "/white-label", tkey: "aWhiteLabel", icon: "palette" },
-  { href: "/markets", tkey: "aMarkets", icon: "globe" },
-  { href: "/users", tkey: "aUsers", icon: "users" },
-  { href: "/roles", tkey: "aRoles", icon: "shield" },
-  { href: "/audit", tkey: "aAudit", icon: "history" },
+// Each item names the permission required to see it. The console gates entry by
+// session; this scopes the nav to what the signed-in actor can actually use
+// (server still enforces every action). "*" (wildcard) sees everything.
+const NAV: { href: string; tkey: string; icon: IconName; perm: string }[] = [
+  { href: "/", tkey: "aOverview", icon: "grid", perm: "analytics:read" },
+  { href: "/reservations", tkey: "aReservations", icon: "receipt", perm: "reservations:read" },
+  { href: "/brand", tkey: "aBrand", icon: "spark", perm: "brand:portal" },
+  { href: "/integrations", tkey: "aIntegrations", icon: "key", perm: "integrations:manage" },
+  { href: "/payments", tkey: "aPayments", icon: "card", perm: "payments:config" },
+  { href: "/fees", tkey: "aFees", icon: "coins", perm: "fees:config" },
+  { href: "/monetization", tkey: "aMonetization", icon: "tag", perm: "analytics:read" },
+  { href: "/providers", tkey: "aProviders", icon: "users", perm: "users:manage" },
+  { href: "/white-label", tkey: "aWhiteLabel", icon: "palette", perm: "theme:manage" },
+  { href: "/markets", tkey: "aMarkets", icon: "globe", perm: "regions:manage" },
+  { href: "/users", tkey: "aUsers", icon: "users", perm: "users:manage" },
+  { href: "/roles", tkey: "aRoles", icon: "shield", perm: "roles:manage" },
+  { href: "/audit", tkey: "aAudit", icon: "history", perm: "audit:read" },
 ];
 
 export function Sidebar() {
   const pathname = usePathname();
-  const { adminName, loading, signOut } = useActor();
+  const { adminName, loading, signOut, permissions } = useActor();
   const { t: tr, locale, setLocale, locales } = useT();
+  const perms = permissions ?? [];
+  const can = (p: string) => perms.includes("*") || perms.includes(p);
+  const nav = NAV.filter((item) => can(item.perm));
   return (
     <aside className="flex w-64 shrink-0 flex-col border-r border-line bg-white">
       <div className="flex items-center gap-2.5 px-6 py-6">
@@ -38,7 +45,7 @@ export function Sidebar() {
       </div>
 
       <nav className="flex-1 px-3">
-        {NAV.map((item) => {
+        {nav.map((item) => {
           const active = item.href === "/" ? pathname === "/" : pathname.startsWith(item.href);
           return (
             <Link

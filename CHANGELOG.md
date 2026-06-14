@@ -3,6 +3,16 @@
 All notable changes to **Rebound — Admin & Merchant**. Format follows
 [Keep a Changelog](https://keepachangelog.com/); versioning is [SemVer](https://semver.org/).
 
+## [0.8.0] — 2026-06-14
+
+Users & access — account provisioning (no self-signup).
+
+### Added
+- A **Users & access** page: lists every account (name / email / roles, demo flag) and a **Create account**
+  form (name, email, role multi-select incl. the new **owner** superadmin role). Backed by
+  `admin.listUsers` / `admin.createUser` (RBAC `users:manage`) — only owners/admins can provision accounts;
+  there is no self-signup anywhere. Sidebar nav + `aUsers` i18n key.
+
 ## [0.7.0] — 2026-06-13
 
 Real session sign-in for the console (Convex Auth groundfloor).

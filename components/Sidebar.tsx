@@ -16,6 +16,7 @@ const NAV: { href: string; tkey: string; icon: IconName }[] = [
   { href: "/providers", tkey: "aProviders", icon: "users" },
   { href: "/white-label", tkey: "aWhiteLabel", icon: "palette" },
   { href: "/markets", tkey: "aMarkets", icon: "globe" },
+  { href: "/users", tkey: "aUsers", icon: "users" },
   { href: "/roles", tkey: "aRoles", icon: "shield" },
   { href: "/audit", tkey: "aAudit", icon: "history" },
 ];

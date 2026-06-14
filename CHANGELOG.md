@@ -3,6 +3,15 @@
 All notable changes to **Rebound — Admin & Merchant**. Format follows
 [Keep a Changelog](https://keepachangelog.com/); versioning is [SemVer](https://semver.org/).
 
+## [0.10.0] — 2026-06-14
+
+Reviews moderation.
+
+### Added
+- A **Reviews** page (RBAC `reviews:moderate`): every rating across spots / drivers / servicers with
+  **Hide / Restore** — hidden reviews never show to customers. Backed by `admin.listReviews` /
+  `admin.moderateReview`. Sidebar nav (`aReviews`) + a star icon.
+
 ## [0.9.0] — 2026-06-14
 
 Merchant/brand portal + permission-scoped console.

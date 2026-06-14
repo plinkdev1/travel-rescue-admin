@@ -17,6 +17,7 @@ const NAV: { href: string; tkey: string; icon: IconName; perm: string }[] = [
   { href: "/payments", tkey: "aPayments", icon: "card", perm: "payments:config" },
   { href: "/fees", tkey: "aFees", icon: "coins", perm: "fees:config" },
   { href: "/monetization", tkey: "aMonetization", icon: "tag", perm: "analytics:read" },
+  { href: "/reviews", tkey: "aReviews", icon: "star", perm: "reviews:moderate" },
   { href: "/providers", tkey: "aProviders", icon: "users", perm: "users:manage" },
   { href: "/white-label", tkey: "aWhiteLabel", icon: "palette", perm: "theme:manage" },
   { href: "/markets", tkey: "aMarkets", icon: "globe", perm: "regions:manage" },

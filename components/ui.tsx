@@ -7,7 +7,7 @@ import React from "react";
 export type IconName =
   | "grid" | "receipt" | "key" | "card" | "palette" | "globe" | "shield"
   | "check" | "x" | "plus" | "chevron" | "logout" | "bag" | "spark" | "lock"
-  | "coins" | "users" | "tag" | "history";
+  | "coins" | "users" | "tag" | "history" | "star";
 
 const PATHS: Record<IconName, React.ReactNode> = {
   grid: <><rect x="3" y="3" width="7" height="7" rx="1.5" /><rect x="14" y="3" width="7" height="7" rx="1.5" /><rect x="3" y="14" width="7" height="7" rx="1.5" /><rect x="14" y="14" width="7" height="7" rx="1.5" /></>,
@@ -29,6 +29,7 @@ const PATHS: Record<IconName, React.ReactNode> = {
   users: <><circle cx="9" cy="8" r="3" /><path d="M3 20c0-3.3 2.7-5 6-5s6 1.7 6 5" /><path d="M16 5.5a3 3 0 0 1 0 5M21 20c0-2.3-1.2-3.9-3-4.6" /></>,
   tag: <><path d="M3 12l9-9 9 9-9 9-9-9z" /><circle cx="8.5" cy="8.5" r="1.4" /></>,
   history: <><path d="M3 12a9 9 0 1 0 2.6-6.4" /><path d="M3 4v4h4" /><path d="M12 8v4l3 2" /></>,
+  star: <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />,
 };
 
 export function Icon({ name, size = 20 }: { name: IconName; size?: number }) {

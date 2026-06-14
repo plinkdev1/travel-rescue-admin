@@ -3,6 +3,13 @@
 All notable changes to **Travel Rescue — Admin & Merchant**. Format follows
 [Keep a Changelog](https://keepachangelog.com/); versioning is [SemVer](https://semver.org/).
 
+## [0.11.2] — 2026-06-14
+
+Phase H — dependency security pass.
+
+### Changed
+- Bumped Next.js to 15.5.19 + postcss/esbuild pnpm overrides. **0 advisories**; production build clean (all routes prerendered).
+
 ## [0.11.1] — 2026-06-14
 
 Phase H — B2B setup guide.

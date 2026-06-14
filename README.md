@@ -68,6 +68,10 @@ type-safety once it ships (Phase 4 finalise); today it calls the shared deployme
 
 ## Getting started
 
+> **Standing up a tenant (B2B)?** See [`docs/SETUP.md`](docs/SETUP.md) — point the console at your backend,
+> then configure white-label, the single payment provider, keys, markets, fees, RBAC. Rollout cadence: the
+> **30/60/90 Launch Playbook** in the `travel-rescue-ecosystem` bundle.
+
 ```bash
 # 1) Start the canonical backend (from the travel-rescue-customer repo):
 #    CONVEX_AGENT_MODE=anonymous pnpm --filter @rebound/backend dev   # serves http://127.0.0.1:3210

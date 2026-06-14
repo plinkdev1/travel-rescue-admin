@@ -3,6 +3,15 @@
 All notable changes to **Travel Rescue — Admin & Merchant**. Format follows
 [Keep a Changelog](https://keepachangelog.com/); versioning is [SemVer](https://semver.org/).
 
+## [0.11.1] — 2026-06-14
+
+Phase H — B2B setup guide.
+
+### Added
+- **`docs/SETUP.md`** — operator-console standup guide (point at backend → white-label, single payment
+  provider, keys, markets, fees, RBAC, deploy), plus **`.env.example`** (`NEXT_PUBLIC_CONVEX_URL` only —
+  keys live in Admin → Integrations). Linked from the README.
+
 ## [0.11.0] — 2026-06-14
 
 De-brand to Travel Rescue + competitor-brand sweep.

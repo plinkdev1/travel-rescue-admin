@@ -1,8 +1,8 @@
 <div align="center">
 
-# Rebound — Admin & Merchant Console
+# Travel Rescue — Admin & Merchant Console
 
-### Run the entire Rebound ecosystem from one role-gated web console.
+### Run the entire Travel Rescue ecosystem from one role-gated web console.
 
 Platform operations **and** the brand/merchant portal: KPIs, reservations & money management,
 white-label theming, payments configuration, API-key management, geofenced markets, and RBAC.
@@ -21,9 +21,9 @@ white-label theming, payments configuration, API-key management, geofenced marke
 > One web app, **role-gated**: `admin` sees everything; `merchant` sees only their brand. Every
 > privileged action is enforced **server-side** via the backend's RBAC (`requireActor` + `lib/rbac`).
 
-## What is Rebound?
+## What is Travel Rescue?
 
-The **inverse of Bounce** — on-demand rental of pre-packed emergency "rescue kit" bags for
+The **inverse of luggage-storage platforms** — on-demand rental of pre-packed emergency "rescue kit" bags for
 travellers who lose access to their belongings. This console is the back office for the whole
 multi-tenant, white-label platform. Full product context lives in the canonical repo.
 
@@ -62,7 +62,7 @@ multi-tenant, white-label platform. Full product context lives in the canonical 
 
 ## Tech stack
 
-Next.js App Router · Tailwind CSS (Rebound tokens) · Convex (`convex/react`, shared real-time
+Next.js App Router · Tailwind CSS (Travel Rescue tokens) · Convex (`convex/react`, shared real-time
 backend) · TypeScript. The satellite will consume the published `@rebound/api` for end-to-end
 type-safety once it ships (Phase 4 finalise); today it calls the shared deployment by reference.
 
@@ -92,4 +92,4 @@ behind every action are already real.
 
 ## License
 
-Proprietary — © 2026. No third-party trademarks or Bounce IP are used.
+Proprietary — © 2026. No third-party trademarks or third-party brand IP are used.

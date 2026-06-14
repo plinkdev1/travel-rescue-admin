@@ -1,7 +1,7 @@
 import type { Config } from "tailwindcss";
 
 /**
- * Rebound design tokens (mirrors @rebound/ui) so the Admin console is visually
+ * Travel Rescue design tokens (mirrors @rebound/ui) so the Admin console is visually
  * cohesive with the apps. A white-label tenant overrides these at runtime in the
  * apps; here they are the console's own chrome.
  */

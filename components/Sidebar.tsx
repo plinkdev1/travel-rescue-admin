@@ -40,7 +40,7 @@ export function Sidebar() {
           <Icon name="bag" size={20} />
         </div>
         <div>
-          <p className="text-lg font-extrabold leading-none tracking-tight text-ink">Rebound</p>
+          <p className="text-lg font-extrabold leading-none tracking-tight text-ink">Travel Rescue</p>
           <p className="text-xs text-subtle">Admin & Merchant</p>
         </div>
       </div>

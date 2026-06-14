@@ -10,7 +10,7 @@ export default function Overview() {
 
   return (
     <>
-      <PageHeader title="Overview" subtitle="Live snapshot of the Rebound platform" />
+      <PageHeader title="Overview" subtitle="Live snapshot of the Travel Rescue platform" />
       {!o ? (
         <Spinner />
       ) : (

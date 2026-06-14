@@ -61,7 +61,7 @@ function AdminSignIn({ onToken, notice }: { onToken: (t: string) => void; notice
           <div className="flex h-12 w-12 items-center justify-center rounded-pill bg-brand text-white">
             <Icon name="bag" size={24} />
           </div>
-          <h1 className="text-xl font-extrabold text-ink">{providers?.brandName ?? "Rebound"} Admin</h1>
+          <h1 className="text-xl font-extrabold text-ink">{providers?.brandName ?? "Travel Rescue"} Admin</h1>
           <p className="text-sm text-subtle">Sign in to manage your tenant.</p>
         </div>
 
@@ -83,7 +83,7 @@ function AdminSignIn({ onToken, notice }: { onToken: (t: string) => void; notice
           value={email}
           onChange={(e) => setEmail(e.target.value)}
           onKeyDown={(e) => e.key === "Enter" && staff()}
-          placeholder="demo.admin@rebound.app"
+          placeholder="demo.admin@travelrescue.app"
           autoCapitalize="none"
           className="mb-2 w-full rounded-tile border border-line bg-canvas px-3 py-2.5 text-sm text-ink outline-none focus:border-brand"
         />
@@ -94,7 +94,7 @@ function AdminSignIn({ onToken, notice }: { onToken: (t: string) => void; notice
           </Button>
         </div>
         <p className="mt-4 text-center text-xs text-subtle">
-          Demo staff: demo.admin@rebound.app · demo.merchant@rebound.app
+          Demo staff: demo.admin@travelrescue.app · demo.merchant@travelrescue.app
         </p>
       </Card>
     </div>

@@ -51,7 +51,7 @@ export default function Fees() {
       <div className="space-y-5 p-8">
         <Note>
           <Icon name="coins" size={18} />
-          <span>Rebound is multi-party: the <b>handler</b> dispenses the sealed bag, a different <b>returner</b> takes the used bag back (often another city), <b>drivers</b> do delivery/pickup legs, and a <b>servicer</b> launders/recycles it. Set each cut as a % of rental (bps) or a flat amount.</span>
+          <span>Travel Rescue is multi-party: the <b>handler</b> dispenses the sealed bag, a different <b>returner</b> takes the used bag back (often another city), <b>drivers</b> do delivery/pickup legs, and a <b>servicer</b> launders/recycles it. Set each cut as a % of rental (bps) or a flat amount.</span>
         </Note>
 
         {!cfg ? (

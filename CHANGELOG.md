@@ -1,7 +1,16 @@
 # Changelog
 
-All notable changes to **Rebound — Admin & Merchant**. Format follows
+All notable changes to **Travel Rescue — Admin & Merchant**. Format follows
 [Keep a Changelog](https://keepachangelog.com/); versioning is [SemVer](https://semver.org/).
+
+## [0.11.0] — 2026-06-14
+
+De-brand to Travel Rescue + competitor-brand sweep.
+
+### Changed
+- Renamed the console to **Travel Rescue** across strings, the 16-locale catalogue and README; swept all
+  third-party/competitor brand names to generic descriptors; demo staff emails → `@travelrescue.app`.
+  (Screenshots refresh in a follow-up pass.)
 
 ## [0.10.0] — 2026-06-14
 
@@ -99,7 +108,7 @@ Multi-party economy controls (E10/E11).
 First live console (Phase 4) against the canonical Convex backend.
 
 ### Added
-- **Next.js App Router** console (Tailwind, Rebound tokens) with a role-gated sidebar; demo-mode
+- **Next.js App Router** console (Tailwind, Travel Rescue tokens) with a role-gated sidebar; demo-mode
   sign-in resolves the seeded `admin` user (RBAC behind every action is real).
 - **Overview** — KPIs (reservations, multi-currency revenue, spots/regions, deposits held) + status breakdown + active provider.
 - **Reservations** — table + detail with refund, deposit release, and state-machine-checked status override; payment ledger.

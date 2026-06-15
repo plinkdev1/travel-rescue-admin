@@ -7,7 +7,8 @@ import React from "react";
 export type IconName =
   | "grid" | "receipt" | "key" | "card" | "palette" | "globe" | "shield"
   | "check" | "x" | "plus" | "chevron" | "logout" | "bag" | "spark" | "lock"
-  | "coins" | "users" | "tag" | "history" | "star";
+  | "coins" | "users" | "tag" | "history" | "star"
+  | "node" | "seal" | "sliders" | "umbrella" | "layers";
 
 const PATHS: Record<IconName, React.ReactNode> = {
   grid: <><rect x="3" y="3" width="7" height="7" rx="1.5" /><rect x="14" y="3" width="7" height="7" rx="1.5" /><rect x="3" y="14" width="7" height="7" rx="1.5" /><rect x="14" y="14" width="7" height="7" rx="1.5" /></>,
@@ -30,6 +31,11 @@ const PATHS: Record<IconName, React.ReactNode> = {
   tag: <><path d="M3 12l9-9 9 9-9 9-9-9z" /><circle cx="8.5" cy="8.5" r="1.4" /></>,
   history: <><path d="M3 12a9 9 0 1 0 2.6-6.4" /><path d="M3 4v4h4" /><path d="M12 8v4l3 2" /></>,
   star: <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />,
+  node: <><circle cx="12" cy="5" r="2.5" /><circle cx="5" cy="19" r="2.5" /><circle cx="19" cy="19" r="2.5" /><path d="M11 7l-4.5 9.7M13 7l4.5 9.7" /></>,
+  seal: <><circle cx="12" cy="9" r="5.5" /><path d="M8.5 13L7 21l5-2.2L17 21l-1.5-8" /><path d="M9.7 9l1.6 1.6 3-3.2" /></>,
+  sliders: <><path d="M4 8h9M17 8h3M4 16h3M11 16h9" /><circle cx="15" cy="8" r="2" /><circle cx="9" cy="16" r="2" /></>,
+  umbrella: <><path d="M12 3v2M3.5 11a8.5 8.5 0 0 1 17 0z" /><path d="M12 11v7a2.5 2.5 0 0 0 5 0" /></>,
+  layers: <><path d="M12 3l9 5-9 5-9-5 9-5z" /><path d="M3 13l9 5 9-5M3 17l9 5 9-5" /></>,
 };
 
 export function Icon({ name, size = 20 }: { name: IconName; size?: number }) {

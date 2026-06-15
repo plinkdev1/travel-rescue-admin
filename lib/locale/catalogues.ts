@@ -18,6 +18,8 @@ export type Catalogue = {
   yourQueue?: string; availableLegs?: string; serviceQueue?: string; earnings?: string; totalEarned?: string; profileSettings?: string; providerType?: string; accept?: string; navigate?: string; complete?: string; noItems?: string;
   // Admin console nav.
   aOverview?: string; aReservations?: string; aIntegrations?: string; aPayments?: string; aFees?: string; aProviders?: string; aWhiteLabel?: string; aMarkets?: string; aRoles?: string; aMonetization?: string; aAudit?: string; aUsers?: string; aBrand?: string; aReviews?: string;
+  // Admin v2 (nodes / catalogue / custody / protection / deployment). Missing locales fall back to EN.
+  aNodes?: string; aCatalogue?: string; aCustody?: string; aProtection?: string; aDeployment?: string;
 };
 
 const en: Catalogue = {
@@ -32,6 +34,7 @@ const en: Catalogue = {
   st_confirmed: "Confirmed", st_active: "Active", st_completed: "Completed", st_returned: "Returned", st_cancelled: "Cancelled", st_dispatched: "Dispatched",
   yourQueue: "Your queue", availableLegs: "Available legs", serviceQueue: "Service queue", earnings: "Earnings", totalEarned: "Total earned", profileSettings: "Profile & settings", providerType: "Provider type", accept: "Accept", navigate: "Navigate", complete: "Complete", noItems: "Nothing right now",
   aOverview: "Overview", aReservations: "Reservations", aIntegrations: "Integrations", aPayments: "Payments", aFees: "Fees & payouts", aProviders: "Providers", aWhiteLabel: "White-label", aMarkets: "Markets", aRoles: "Roles & access", aMonetization: "Monetization", aAudit: "Audit log", aUsers: "Users & access", aBrand: "Brand portal", aReviews: "Reviews",
+  aNodes: "Nodes & trust", aCatalogue: "Catalogue & pricing", aCustody: "Custody audit", aProtection: "Protection claims", aDeployment: "Deployment",
 };
 
 const es: Catalogue = {

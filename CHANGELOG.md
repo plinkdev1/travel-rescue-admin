@@ -3,6 +3,24 @@
 All notable changes to **Travel Rescue — Admin & Merchant**. Format follows
 [Keep a Changelog](https://keepachangelog.com/); versioning is [SemVer](https://semver.org/).
 
+## [0.12.0] — 2026-06-15
+
+Revision v2 — Phase R10: admin console v2 (nodes / catalogue / custody / protection / deployment).
+
+### Added
+- **Nodes & trust** (`/nodes`) — node CRUD with the trust invariant enforced (sealed-only nodes can't take
+  opening roles), promote/demote trust tier, pause/activate, and the idempotent **spots→nodes migrate**.
+- **Catalogue & pricing** (`/catalogue`) — kit SKUs table + a per-component **rent / buyout / deposit / replacement**
+  editor (saves through `pricing.setComponentPricing`).
+- **Custody audit** (`/custody`) — the tamper-evident seal trail: every hop, handler, node trust tier, and seal
+  integrity.
+- **Protection claims** (`/protection`) — adjudicate Kit Protection (approve → capped wallet payout / deny),
+  surfaced as the discretionary guarantee it is (never insurance).
+- **Deployment** (`/deployment`) — flip deployment shape A/B/C and feature flags with no code change; the
+  protection-never-insurance invariant is shown locked off.
+- Sidebar nav entries + icons (`node`/`seal`/`sliders`/`umbrella`/`layers`) + i18n keys. Typecheck + `next build`
+  clean (22 routes).
+
 ## [0.11.2] — 2026-06-14
 
 Phase H — dependency security pass.

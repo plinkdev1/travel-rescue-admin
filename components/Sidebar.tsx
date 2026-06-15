@@ -12,6 +12,11 @@ import { Icon, type IconName } from "./ui";
 const NAV: { href: string; tkey: string; icon: IconName; perm: string }[] = [
   { href: "/", tkey: "aOverview", icon: "grid", perm: "analytics:read" },
   { href: "/reservations", tkey: "aReservations", icon: "receipt", perm: "reservations:read" },
+  { href: "/nodes", tkey: "aNodes", icon: "node", perm: "spots:manage" },
+  { href: "/catalogue", tkey: "aCatalogue", icon: "layers", perm: "catalogue:manage" },
+  { href: "/custody", tkey: "aCustody", icon: "seal", perm: "audit:read" },
+  { href: "/protection", tkey: "aProtection", icon: "umbrella", perm: "payouts:manage" },
+  { href: "/deployment", tkey: "aDeployment", icon: "sliders", perm: "theme:manage" },
   { href: "/brand", tkey: "aBrand", icon: "spark", perm: "brand:portal" },
   { href: "/integrations", tkey: "aIntegrations", icon: "key", perm: "integrations:manage" },
   { href: "/payments", tkey: "aPayments", icon: "card", perm: "payments:config" },

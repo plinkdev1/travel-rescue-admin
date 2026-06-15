@@ -115,3 +115,10 @@ Proprietary software. Intellectual property is **retained by [Developer]**; **[C
 **perpetual license** to run, modify, and deploy it (see [`LICENSE`](LICENSE)). Your deployment, data,
 keys, and branding are yours. The builder's involvement ends at handover; ongoing support is a separate,
 optional contract. Full statement: [`docs/OWNERSHIP.md`](docs/OWNERSHIP.md).
+
+## Status & roadmap
+
+**operator console — feature-complete PoC** (v0.14.1). Part of the Travel Rescue ecosystem — the full, canonical status register (what's shipped ecosystem-wide and the standards/hardening backlog) lives in **`travel-rescue-customer/ROADMAP.md`**.
+
+- **Shipped here:** reservations, fees & payouts, payments-provider selector, integrations/keys, white-label editor, markets, RBAC, audit, and the v2 consoles (nodes, catalogue, custody audit, protection claims, deployment).
+- **Ahead (tracked centrally):** real auth, real payment capture, native mobile builds, and the trust/safety/compliance + testing/docs hardening backlog.

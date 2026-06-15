@@ -3,6 +3,10 @@
 All notable changes to **Travel Rescue — Admin & Merchant**. Format follows
 [Keep a Changelog](https://keepachangelog.com/); versioning is [SemVer](https://semver.org/).
 
+## [0.13.0] — 2026-06-15
+
+Revision v2 — Phase R11: walkthrough video (`docs/videos/admin-walkthrough.webm`) + README section.
+
 ## [0.12.0] — 2026-06-15
 
 Revision v2 — Phase R10: admin console v2 (nodes / catalogue / custody / protection / deployment).

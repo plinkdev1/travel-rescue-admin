@@ -3,6 +3,10 @@
 All notable changes to **Travel Rescue — Admin & Merchant**. Format follows
 [Keep a Changelog](https://keepachangelog.com/); versioning is [SemVer](https://semver.org/).
 
+## [0.14.0] — 2026-06-15
+
+Licensing & ownership: proprietary **LICENSE** (vendor-retained IP + perpetual client license), **docs/OWNERSHIP.md** handover statement, and a README “Ownership & license” section. Placeholders ([Developer]/[Client]) to fill at handover.
+
 ## [0.13.0] — 2026-06-15
 
 Revision v2 — Phase R11: walkthrough video (`docs/videos/admin-walkthrough.webm`) + README section.

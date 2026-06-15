@@ -1,6 +1,7 @@
 {
   "name": "@rebound/admin",
-  "version": "0.13.0",
+  "version": "0.14.0",
+  "license": "SEE LICENSE IN LICENSE",
   "private": true,
   "scripts": {
     "dev": "next dev",

@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { useMutation, useQuery } from "convex/react";
+import { useMutation, usePaginatedQuery, useQuery } from "convex/react";
 import { api } from "@/lib/api";
 import { useActor } from "@/app/providers";
 import { PageHeader, Card, Badge, Button, Spinner } from "@/components/ui";
@@ -15,7 +15,11 @@ function tone(status: string) {
 
 export default function Reservations() {
   const { actorUserId } = useActor();
-  const rows = useQuery(api.admin.listReservations, {});
+  const { results: rows, status, loadMore } = usePaginatedQuery(
+    api.admin.listReservationsPaged,
+    actorUserId ? { actorUserId } : "skip",
+    { initialNumItems: 25 },
+  );
   const [selected, setSelected] = useState<string | null>(null);
   const detail = useQuery(api.admin.getReservation, selected ? { reservationId: selected } : "skip");
   const lifecycle = useQuery(api.payments.lifecycle, selected ? { reservationId: selected } : "skip");
@@ -29,7 +33,7 @@ export default function Reservations() {
   return (
     <>
       <PageHeader title="Reservations" subtitle="All orders across regions — refund, release deposits, override status" />
-      {!rows ? (
+      {status === "LoadingFirstPage" ? (
         <Spinner />
       ) : (
         <div className="grid grid-cols-1 gap-6 p-8 xl:grid-cols-3">
@@ -58,6 +62,13 @@ export default function Reservations() {
                 ))}
               </tbody>
             </table>
+            {status === "CanLoadMore" || status === "LoadingMore" ? (
+              <div className="border-t border-line p-3 text-center">
+                <Button size="sm" variant="secondary" disabled={status === "LoadingMore"} onClick={() => loadMore(25)}>
+                  {status === "LoadingMore" ? "Loading…" : "Load more"}
+                </Button>
+              </div>
+            ) : null}
           </Card>
 
           <Card className="p-6">

@@ -45,6 +45,27 @@ export default function Markets() {
     setNr({ name: "", country: "PT", currency: "EUR", lat: "", lng: "" });
   };
 
+  const scaffoldMarket = useMutation(api.markets.scaffoldMarket);
+  const [sm, setSm] = useState({ region: "", country: "FR", currency: "EUR", lat: "", lng: "", points: "3" });
+  const doScaffold = () => {
+    if (!actorUserId || !sm.region || !sm.lat) return;
+    const lat = parseFloat(sm.lat);
+    const lng = parseFloat(sm.lng);
+    const d = 0.06;
+    scaffoldMarket({
+      actorUserId,
+      country: sm.country.toUpperCase(),
+      countryName: sm.country.toUpperCase(),
+      regionName: sm.region,
+      currency: sm.currency,
+      center: { lat, lng },
+      bounds: { ne: { lat: lat + d, lng: lng + d }, sw: { lat: lat - d, lng: lng - d } },
+      locales: ["en"],
+      dispensePoints: Math.max(1, Math.min(parseInt(sm.points, 10) || 3, 10)),
+    });
+    setSm({ region: "", country: "FR", currency: "EUR", lat: "", lng: "", points: "3" });
+  };
+
   return (
     <>
       <PageHeader title="Markets" subtitle="Enable countries and add geofenced regions on demand" />
@@ -106,6 +127,24 @@ export default function Markets() {
               <TextField value={nr.lng} onChange={(v) => setNr({ ...nr, lng: v })} placeholder="lng -8.61" />
             </div>
             <Button size="sm" onClick={addRegion} disabled={!actorUserId}><Icon name="plus" size={16} /> Add region</Button>
+          </div>
+        </Card>
+
+        <Card className="p-6 lg:col-span-2">
+          <h2 className="mb-1 text-lg font-extrabold text-ink">Scaffold a full market</h2>
+          <p className="mb-4 text-sm text-subtle">
+            One call: enable the country, create the region, and seed a trusted hub + sealed-only dispense/return points. Add stock afterwards under Nodes.
+          </p>
+          <div className="grid grid-cols-2 gap-2 sm:grid-cols-6">
+            <TextField value={sm.region} onChange={(v) => setSm({ ...sm, region: v })} placeholder="Paris" />
+            <TextField value={sm.country} onChange={(v) => setSm({ ...sm, country: v })} placeholder="FR" />
+            <TextField value={sm.currency} onChange={(v) => setSm({ ...sm, currency: v })} placeholder="EUR" />
+            <TextField value={sm.lat} onChange={(v) => setSm({ ...sm, lat: v })} placeholder="lat 48.85" />
+            <TextField value={sm.lng} onChange={(v) => setSm({ ...sm, lng: v })} placeholder="lng 2.35" />
+            <TextField value={sm.points} onChange={(v) => setSm({ ...sm, points: v })} placeholder="points 3" />
+          </div>
+          <div className="mt-2">
+            <Button size="sm" onClick={doScaffold} disabled={!actorUserId}><Icon name="plus" size={16} /> Scaffold market</Button>
           </div>
         </Card>
       </div>

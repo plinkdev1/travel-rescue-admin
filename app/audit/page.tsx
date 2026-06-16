@@ -1,10 +1,10 @@
 "use client";
 
-import { useQuery } from "convex/react";
+import { usePaginatedQuery } from "convex/react";
 import { api } from "@/lib/api";
 import { useActor } from "@/app/providers";
 import { useT } from "@/lib/i18n";
-import { PageHeader, Card, Badge, Spinner } from "@/components/ui";
+import { PageHeader, Card, Badge, Button, Spinner } from "@/components/ui";
 
 function when(ts: number) {
   return new Date(ts).toLocaleString("en", { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" });
@@ -13,13 +13,17 @@ function when(ts: number) {
 export default function Audit() {
   const { actorUserId } = useActor();
   const { t: tr } = useT();
-  const rows = useQuery(api.admin.listAuditLogs, actorUserId ? { actorUserId } : "skip");
+  const { results: rows, status, loadMore } = usePaginatedQuery(
+    api.admin.listAuditLogsPaged,
+    actorUserId ? { actorUserId } : "skip",
+    { initialNumItems: 30 },
+  );
 
   return (
     <>
       <PageHeader title={tr("aAudit")} subtitle="Every privileged action, server-side and attributable" />
       <div className="p-8">
-        {!rows ? (
+        {status === "LoadingFirstPage" ? (
           <Spinner />
         ) : rows.length === 0 ? (
           <Card className="p-8 text-sm text-subtle">No audit entries yet.</Card>
@@ -45,6 +49,13 @@ export default function Audit() {
                 ))}
               </tbody>
             </table>
+            {status === "CanLoadMore" || status === "LoadingMore" ? (
+              <div className="border-t border-line p-3 text-center">
+                <Button size="sm" variant="secondary" disabled={status === "LoadingMore"} onClick={() => loadMore(30)}>
+                  {status === "LoadingMore" ? "Loading…" : "Load more"}
+                </Button>
+              </div>
+            ) : null}
           </Card>
         )}
       </div>

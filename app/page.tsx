@@ -2,11 +2,14 @@
 
 import { useQuery } from "convex/react";
 import { api } from "@/lib/api";
+import { useActor } from "@/app/providers";
 import { PageHeader, StatCard, Card, Badge, Spinner } from "@/components/ui";
 import { formatMoney, STATUS_LABEL } from "@/lib/format";
 
 export default function Overview() {
+  const { actorUserId } = useActor();
   const o = useQuery(api.admin.overview, {});
+  const w = useQuery(api.admin.metricsWindowed, actorUserId ? { actorUserId, windowDays: 30 } : "skip");
 
   return (
     <>
@@ -25,6 +28,20 @@ export default function Overview() {
             <StatCard label="Spots" value={o.counts.spots} sub={`${o.counts.regions} regions`} />
             <StatCard label="Customers" value={o.counts.users} sub={`${o.counts.brands} brands`} />
           </div>
+
+          {w ? (
+            <Card className="p-6">
+              <div className="mb-3 flex items-center justify-between">
+                <h2 className="text-lg font-extrabold text-ink">Last {w.windowDays} days</h2>
+                <Badge tone="neutral">windowed · by_creation_time</Badge>
+              </div>
+              <div className="grid grid-cols-3 gap-4">
+                <div><p className="text-2xl font-extrabold text-ink">{w.reservations}</p><p className="text-sm text-subtle">Reservations</p></div>
+                <div><p className="text-2xl font-extrabold text-ink">{w.newUsers}</p><p className="text-sm text-subtle">New users</p></div>
+                <div><p className="text-2xl font-extrabold text-ink">{formatMoney(w.revenueMinor, "EUR")}</p><p className="text-sm text-subtle">Revenue</p></div>
+              </div>
+            </Card>
+          ) : null}
 
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
             <Card className="p-6 lg:col-span-2">

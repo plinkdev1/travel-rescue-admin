@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { useMutation, useQuery } from "convex/react";
+import { useMutation, usePaginatedQuery } from "convex/react";
 import { api } from "@/lib/api";
 import { useActor } from "@/app/providers";
 import { PageHeader, Card, Badge, Button, TextField, Spinner, Icon } from "@/components/ui";
@@ -26,7 +26,11 @@ function roleTone(role: string) {
 
 export default function Users() {
   const { actorUserId } = useActor();
-  const users = useQuery(api.admin.listUsers, actorUserId ? { actorUserId } : "skip");
+  const { results: users, status, loadMore } = usePaginatedQuery(
+    api.admin.listUsersPaged,
+    actorUserId ? { actorUserId } : "skip",
+    { initialNumItems: 25 },
+  );
 
   const createUser = useMutation(api.admin.createUser);
   const [name, setName] = useState("");
@@ -61,9 +65,9 @@ export default function Users() {
       <div className="grid grid-cols-1 gap-6 p-8 xl:grid-cols-3">
         <Card className="overflow-hidden xl:col-span-2">
           <div className="border-b border-line px-6 py-4">
-            <h2 className="text-lg font-extrabold text-ink">Accounts {users ? <span className="text-subtle">· {users.length}</span> : null}</h2>
+            <h2 className="text-lg font-extrabold text-ink">Accounts <span className="text-subtle">· {users.length}{status === "CanLoadMore" || status === "LoadingMore" ? "+" : ""}</span></h2>
           </div>
-          {!users ? (
+          {status === "LoadingFirstPage" ? (
             <div className="p-6"><Spinner /></div>
           ) : (
             <table className="w-full text-sm">
@@ -93,6 +97,13 @@ export default function Users() {
               </tbody>
             </table>
           )}
+          {status === "CanLoadMore" || status === "LoadingMore" ? (
+            <div className="border-t border-line p-3 text-center">
+              <Button size="sm" variant="secondary" disabled={status === "LoadingMore"} onClick={() => loadMore(25)}>
+                {status === "LoadingMore" ? "Loading…" : "Load more"}
+              </Button>
+            </div>
+          ) : null}
         </Card>
 
         <Card className="space-y-4 p-6">

@@ -1,6 +1,6 @@
 "use client";
 
-import { useMutation, useQuery } from "convex/react";
+import { useMutation, usePaginatedQuery } from "convex/react";
 import { api } from "@/lib/api";
 import { useActor } from "@/app/providers";
 import { PageHeader, Card, Badge, Button, Spinner } from "@/components/ui";
@@ -15,13 +15,17 @@ function Stars({ n }: { n: number }) {
 
 export default function Reviews() {
   const { actorUserId } = useActor();
-  const reviews = useQuery(api.admin.listReviews, actorUserId ? { actorUserId } : "skip");
+  const { results: reviews, status, loadMore } = usePaginatedQuery(
+    api.admin.listReviewsPaged,
+    actorUserId ? { actorUserId } : "skip",
+    { initialNumItems: 30 },
+  );
   const moderate = useMutation(api.admin.moderateReview);
 
   return (
     <>
       <PageHeader title="Reviews" subtitle="Moderate ratings across spots, drivers and servicers. Hidden reviews never show to customers." />
-      {!reviews ? (
+      {status === "LoadingFirstPage" ? (
         <div className="p-8"><Spinner /></div>
       ) : (
         <div className="p-8">
@@ -65,6 +69,13 @@ export default function Reviews() {
                 ) : null}
               </tbody>
             </table>
+            {status === "CanLoadMore" || status === "LoadingMore" ? (
+              <div className="border-t border-line p-3 text-center">
+                <Button size="sm" variant="secondary" disabled={status === "LoadingMore"} onClick={() => loadMore(30)}>
+                  {status === "LoadingMore" ? "Loading…" : "Load more"}
+                </Button>
+              </div>
+            ) : null}
           </Card>
         </div>
       )}

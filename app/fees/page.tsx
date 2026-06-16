@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { useMutation, useQuery } from "convex/react";
+import { useMutation, usePaginatedQuery, useQuery } from "convex/react";
 import { api } from "@/lib/api";
 import { useActor } from "@/app/providers";
 import { PageHeader, Card, Badge, Button, Note, Spinner, Icon } from "@/components/ui";
@@ -37,6 +37,11 @@ export default function Fees() {
   const { actorUserId } = useActor();
   const data = useQuery(api.admin.getFeeConfig, actorUserId ? { actorUserId } : "skip");
   const payouts = useQuery(api.admin.listPayouts, actorUserId ? { actorUserId } : "skip");
+  const { results: payoutRows, status: payoutStatus, loadMore: loadMorePayouts } = usePaginatedQuery(
+    api.admin.listPayoutsPaged,
+    actorUserId ? { actorUserId } : "skip",
+    { initialNumItems: 8 },
+  );
   const save = useMutation(api.admin.setFeeConfig);
   const [cfg, setCfg] = useState<any>(null);
   const [saved, setSaved] = useState(false);
@@ -98,7 +103,7 @@ export default function Fees() {
                     ))}
                   </div>
                   <div className="space-y-2 border-t border-line pt-3">
-                    {payouts.payouts.slice(0, 8).map((p: any) => (
+                    {payoutRows.map((p: any) => (
                       <div key={p._id} className="flex items-center justify-between text-sm">
                         <div>
                           <p className="font-semibold capitalize text-ink">{p.payeeRole}</p>
@@ -110,6 +115,11 @@ export default function Fees() {
                         </div>
                       </div>
                     ))}
+                    {payoutStatus === "CanLoadMore" || payoutStatus === "LoadingMore" ? (
+                      <Button size="sm" variant="secondary" disabled={payoutStatus === "LoadingMore"} onClick={() => loadMorePayouts(8)}>
+                        {payoutStatus === "LoadingMore" ? "Loading…" : "Load more"}
+                      </Button>
+                    ) : null}
                   </div>
                 </>
               )}

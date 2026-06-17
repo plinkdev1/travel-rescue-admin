@@ -2,10 +2,10 @@
 
 The Admin console is where you **operate a tenant**: branding, payments, fees, markets, users/RBAC, the
 multi-party payout ledger, monetization and the brand portal. It's a **satellite** of the canonical
-`travel-rescue-customer` repo (which owns the Convex backend) — set the backend up there first.
+`rebound-customer` repo (which owns the Convex backend) — set the backend up there first.
 
-> Full standup order lives in `travel-rescue-customer/docs/SETUP.md`; the rollout cadence is the
-> **30/60/90 Launch Playbook** in the `travel-rescue-ecosystem` bundle.
+> Full standup order lives in `rebound-customer/docs/SETUP.md`; the rollout cadence is the
+> **30/60/90 Launch Playbook** in the `rebound-ecosystem` bundle.
 
 ## 0. Prerequisites
 

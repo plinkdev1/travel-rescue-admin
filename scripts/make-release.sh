@@ -6,7 +6,7 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$ROOT"
 
-SLUG="travel-rescue-admin"
+SLUG="rebound-admin"
 VERSION="$(node -p "require('./package.json').version")"
 OUT_DIR="$ROOT/releases"
 OUT="$OUT_DIR/${SLUG}-v${VERSION}.zip"

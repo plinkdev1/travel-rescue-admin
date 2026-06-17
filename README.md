@@ -1,8 +1,8 @@
 <div align="center">
 
-# Travel Rescue — Admin & Merchant Console
+# Rebound — Admin & Merchant Console
 
-### Run the entire Travel Rescue ecosystem from one role-gated web console.
+### Run the entire Rebound ecosystem from one role-gated web console.
 
 Platform operations **and** the brand/merchant portal: KPIs, reservations & money management,
 white-label theming, payments configuration, API-key management, geofenced markets, and RBAC.
@@ -17,11 +17,11 @@ white-label theming, payments configuration, API-key management, geofenced marke
 </div>
 
 > **Satellite app.** This repo is a client of the **Convex backend owned by
-> [`travel-rescue-customer`](https://github.com/plinkdev1/travel-rescue-customer)** (canonical).
+> [`rebound-customer`](https://github.com/plinkdev1/rebound-customer)** (canonical).
 > One web app, **role-gated**: `admin` sees everything; `merchant` sees only their brand. Every
 > privileged action is enforced **server-side** via the backend's RBAC (`requireActor` + `lib/rbac`).
 
-## What is Travel Rescue?
+## What is Rebound?
 
 The **inverse of luggage-storage platforms** — on-demand rental of pre-packed emergency "rescue kit" bags for
 travellers who lose access to their belongings. This console is the back office for the whole
@@ -51,7 +51,7 @@ multi-tenant, white-label platform. Full product context lives in the canonical 
 - 🧾 **Reservations** — table + detail with **refund**, **release deposit**, and **status override** (state-machine checked), full payment ledger.
 - 🔑 **Integrations (E6)** — enter your own API keys (payments, maps, email, push, AI). Secrets are **encrypted at rest** and never returned to the browser. No code, no redeploy.
 - 💰 **Payments (E5)** — pick the active provider: **Lemon Squeezy (Merchant of Record)** / Stripe / PayPal. **Exactly one active per tenant** — switching disables the others (no duplicate payouts).
-- 🪙 **Fees & payouts (E11)** — set the cut for every role (handler / returner / driver legs / storage / servicer / platform / brand) as **% (bps) or flat**, with a live payouts ledger. Backs the multi-party economy in [`ECOSYSTEM-FLOWS.md`](https://github.com/plinkdev1/travel-rescue-customer/blob/main/docs/ECOSYSTEM-FLOWS.md).
+- 🪙 **Fees & payouts (E11)** — set the cut for every role (handler / returner / driver legs / storage / servicer / platform / brand) as **% (bps) or flat**, with a live payouts ledger. Backs the multi-party economy in [`ECOSYSTEM-FLOWS.md`](https://github.com/plinkdev1/rebound-customer/blob/main/docs/ECOSYSTEM-FLOWS.md).
 - 👥 **Providers (E10)** — directory of **spots / agents / drivers / servicers** with capabilities, ratings and status.
 - 🏷️ **Monetization (E5/E11)** — discount codes, referrals & subscriptions (the Lemon Squeezy capability set).
 - 🧾 **Audit log** — every privileged action, attributable + timestamped.
@@ -62,7 +62,7 @@ multi-tenant, white-label platform. Full product context lives in the canonical 
 
 ## Tech stack
 
-Next.js App Router · Tailwind CSS (Travel Rescue tokens) · Convex (`convex/react`, shared real-time
+Next.js App Router · Tailwind CSS (Rebound tokens) · Convex (`convex/react`, shared real-time
 backend) · TypeScript. The satellite will consume the published `@rebound/api` for end-to-end
 type-safety once it ships (Phase 4 finalise); today it calls the shared deployment by reference.
 
@@ -70,10 +70,10 @@ type-safety once it ships (Phase 4 finalise); today it calls the shared deployme
 
 > **Standing up a tenant (B2B)?** See [`docs/SETUP.md`](docs/SETUP.md) — point the console at your backend,
 > then configure white-label, the single payment provider, keys, markets, fees, RBAC. Rollout cadence: the
-> **30/60/90 Launch Playbook** in the `travel-rescue-ecosystem` bundle.
+> **30/60/90 Launch Playbook** in the `rebound-ecosystem` bundle.
 
 ```bash
-# 1) Start the canonical backend (from the travel-rescue-customer repo):
+# 1) Start the canonical backend (from the rebound-customer repo):
 #    CONVEX_AGENT_MODE=anonymous pnpm --filter @rebound/backend dev   # serves http://127.0.0.1:3210
 #    pnpm --filter @rebound/backend seed
 
@@ -118,7 +118,7 @@ optional contract. Full statement: [`docs/OWNERSHIP.md`](docs/OWNERSHIP.md).
 
 ## Status & roadmap
 
-**operator console — feature-complete PoC** (v0.14.1). Part of the Travel Rescue ecosystem — the full, canonical status register (what's shipped ecosystem-wide and the standards/hardening backlog) lives in **`travel-rescue-customer/ROADMAP.md`**.
+**operator console — feature-complete PoC** (v0.14.1). Part of the Rebound ecosystem — the full, canonical status register (what's shipped ecosystem-wide and the standards/hardening backlog) lives in **`rebound-customer/ROADMAP.md`**.
 
 - **Shipped here:** reservations, fees & payouts, payments-provider selector, integrations/keys, white-label editor, markets, RBAC, audit, and the v2 consoles (nodes, catalogue, custody audit, protection claims, deployment).
 - **Ahead (tracked centrally):** real auth, real payment capture, native mobile builds, and the trust/safety/compliance + testing/docs hardening backlog.

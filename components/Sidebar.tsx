@@ -14,6 +14,7 @@ const NAV: { href: string; tkey: string; icon: IconName; perm: string }[] = [
   { href: "/reservations", tkey: "aReservations", icon: "receipt", perm: "reservations:read" },
   { href: "/nodes", tkey: "aNodes", icon: "node", perm: "spots:manage" },
   { href: "/catalogue", tkey: "aCatalogue", icon: "layers", perm: "catalogue:manage" },
+  { href: "/catalogue-manage", tkey: "aCatalogueManage", icon: "layers", perm: "catalogue:manage" },
   { href: "/custody", tkey: "aCustody", icon: "seal", perm: "audit:read" },
   { href: "/protection", tkey: "aProtection", icon: "umbrella", perm: "payouts:manage" },
   { href: "/deployment", tkey: "aDeployment", icon: "sliders", perm: "theme:manage" },

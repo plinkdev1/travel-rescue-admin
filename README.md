@@ -1,8 +1,8 @@
 <div align="center">
 
-# Rebound — Admin & Merchant Console
+# Travel Rescue — Admin & Merchant Console
 
-### Run the entire Rebound ecosystem from one role-gated web console.
+### Run the entire Travel Rescue ecosystem from one role-gated web console.
 
 Platform operations **and** the brand/merchant portal: KPIs, reservations & money management,
 white-label theming, payments configuration, API-key management, geofenced markets, and RBAC.
@@ -21,7 +21,7 @@ white-label theming, payments configuration, API-key management, geofenced marke
 > One web app, **role-gated**: `admin` sees everything; `merchant` sees only their brand. Every
 > privileged action is enforced **server-side** via the backend's RBAC (`requireActor` + `lib/rbac`).
 
-## What is Rebound?
+## What is Travel Rescue?
 
 The **inverse of luggage-storage platforms** — on-demand rental of pre-packed emergency "rescue kit" bags for
 travellers who lose access to their belongings. This console is the back office for the whole
@@ -62,7 +62,7 @@ multi-tenant, white-label platform. Full product context lives in the canonical 
 
 ## Tech stack
 
-Next.js App Router · Tailwind CSS (Rebound tokens) · Convex (`convex/react`, shared real-time
+Next.js App Router · Tailwind CSS (Travel Rescue tokens) · Convex (`convex/react`, shared real-time
 backend) · TypeScript. The satellite will consume the published `@rebound/api` for end-to-end
 type-safety once it ships (Phase 4 finalise); today it calls the shared deployment by reference.
 
@@ -118,7 +118,7 @@ optional contract. Full statement: [`docs/OWNERSHIP.md`](docs/OWNERSHIP.md).
 
 ## Status & roadmap
 
-**operator console — feature-complete PoC** (v0.14.1). Part of the Rebound ecosystem — the full, canonical status register (what's shipped ecosystem-wide and the standards/hardening backlog) lives in **`rebound-customer/ROADMAP.md`**.
+**operator console — feature-complete PoC** (v0.14.1). Part of the Travel Rescue ecosystem — the full, canonical status register (what's shipped ecosystem-wide and the standards/hardening backlog) lives in **`rebound-customer/ROADMAP.md`**.
 
 - **Shipped here:** reservations, fees & payouts, payments-provider selector, integrations/keys, white-label editor, markets, RBAC, audit, and the v2 consoles (nodes, catalogue, custody audit, protection claims, deployment).
 - **Ahead (tracked centrally):** real auth, real payment capture, native mobile builds, and the trust/safety/compliance + testing/docs hardening backlog.

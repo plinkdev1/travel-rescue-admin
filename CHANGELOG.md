@@ -1,6 +1,6 @@
 # Changelog
 
-All notable changes to **Rebound — Admin & Merchant**. Format follows
+All notable changes to **Travel Rescue — Admin & Merchant**. Format follows
 [Keep a Changelog](https://keepachangelog.com/); versioning is [SemVer](https://semver.org/).
 
 ## [0.14.0] — 2026-06-15

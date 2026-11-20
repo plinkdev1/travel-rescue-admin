@@ -3,6 +3,10 @@
 All notable changes to **Travel Rescue — Admin & Merchant**. Format follows
 [Keep a Changelog](https://keepachangelog.com/); versioning is [SemVer](https://semver.org/).
 
+## [0.14.4] — 2026-11-20
+
+Security — **Next.js 15.5.19 → 15.5.29**, clearing 3 critical and 4 high advisories in the framework, plus patched transitive packages (`postcss`, `nanoid`, `browserslist`, `source-map-js`, `sharp`, `postcss-selector-parser`) through version-scoped pnpm overrides. `pnpm audit`: 16 critical/high → **0 advisories**. Also stops tracking the generated `tsconfig.tsbuildinfo`. Typecheck and production build verified.
+
 ## [0.14.0] — 2026-06-15
 
 Licensing & ownership: proprietary **LICENSE** (vendor-retained IP + perpetual client license), **docs/OWNERSHIP.md** handover statement, and a README “Ownership & license” section. Placeholders ([Developer]/[Client]) to fill at handover.

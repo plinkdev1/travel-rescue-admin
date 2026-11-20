@@ -12,3 +12,4 @@ dist/
 # Versioned release ZIPs are delivered to the reviewer, not committed.
 /releases/
 next-env.d.ts
+tsconfig.tsbuildinfo

@@ -79,11 +79,16 @@ type-safety once it ships (Phase 4 finalise); today it calls the shared deployme
 
 # 2) Run the console (this repo):
 pnpm install
-NEXT_PUBLIC_CONVEX_URL=http://127.0.0.1:3210 pnpm dev   # http://localhost:3000
+NEXT_PUBLIC_CONVEX_URL=http://127.0.0.1:3210 pnpm dev   # http://localhost:3000 — e-mailed links point here locally
 ```
 
-Sign-in is demo-mode (resolves the seeded `admin` user) until Convex Auth lands; the RBAC checks
-behind every action are already real.
+**Signing in.** Staff sign in with an e-mail address and a password or an e-mailed link (Google and
+Apple appear when the backend has credentials for them). Access comes from an invitation only: the
+first owner is invited from the command line (`npx convex run bootstrap:inviteOwner '{"email":"…"}'`
+in `travel-rescue-customer/packages/backend`), and owners invite everyone else from **Users &
+access**. What each person sees follows their **permissions**, not role names (`lib/routes.ts`); a
+page outside their role says so. The console never tells the backend who is using it — the backend
+works that out from the session on every call and checks the permission again.
 
 ## Scripts
 

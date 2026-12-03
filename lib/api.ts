@@ -1,8 +1,8 @@
-import { anyApi } from "convex/server";
-
 /**
- * Untyped handle to the canonical Convex API. The admin is a *satellite* repo and
- * will consume the published `@rebound/api` for full type-safety (Phase 4 finalize);
- * for the PoC it references functions by name against the shared deployment.
+ * Typed handle to the backend. `convexApi.ts` is generated in the main repository
+ * (travel-rescue-customer: `pnpm api --sync`) and copied here — do not edit it.
+ * A call with a wrong or missing argument, or a read of a field the backend does
+ * not return, does not compile.
  */
-export const api: any = anyApi;
+export { api } from "./convexApi";
+export type { GenericId as Id } from "convex/values";

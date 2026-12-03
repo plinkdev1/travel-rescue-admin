@@ -1,129 +1,131 @@
 <div align="center">
 
-# Travel Rescue — Admin & Merchant Console
+<img src="./docs/brand/readme-banner.jpg" alt="Travel Rescue — One console for the network" width="100%" />
 
-### Run the entire Travel Rescue ecosystem from one role-gated web console.
+# Travel Rescue · Admin and brand console
 
-Platform operations **and** the brand/merchant portal: KPIs, reservations & money management,
-white-label theming, payments configuration, API-key management, geofenced markets, and RBAC.
+**Reservations and money, partners and stock, brands and catalogue, payments, markets, roles — every page checked against the signed-in person's permissions.**
 
-![Status](https://img.shields.io/badge/status-Phase%204%20%E2%80%94%20live%20console-5B52F0)
-![Platform](https://img.shields.io/badge/platform-Next.js%20App%20Router-000000)
-![UI](https://img.shields.io/badge/ui-Tailwind%20CSS-38BDF8)
-![Backend](https://img.shields.io/badge/backend-Convex%20(shared)-4F46E5)
-![Payments](https://img.shields.io/badge/payments-Lemon%20Squeezy%20(MoR)-FFC233)
-![RBAC](https://img.shields.io/badge/RBAC-server--enforced-1E8A5F)
+![version](https://img.shields.io/badge/version-0.15.0--dev.1-FF5A1F)
+![status](https://img.shields.io/badge/status-proof%20of%20concept-141414)
+![role](https://img.shields.io/badge/role-Satellite%20%C2%B7%20Next.js-6B6862)
+![backend tests](https://img.shields.io/badge/backend%20tests-279%20tests-1E8A5F)
 
 </div>
 
-> **Satellite app.** This repo is a client of the **Convex backend owned by
-> [`rebound-customer`](https://github.com/plinkdev1/rebound-customer)** (canonical).
-> One web app, **role-gated**: `admin` sees everything; `merchant` sees only their brand. Every
-> privileged action is enforced **server-side** via the backend's RBAC (`requireActor` + `lib/rbac`).
+> [!NOTE]
+> **This is a proof of concept**, built end to end by one developer to show product and
+> engineering range: 8 apps on one real-time backend, white-label from day one, in
+> two brand editions. It is not a launched company. Cities, prices, reviews and brands on
+> screen are samples; payments are simulated.
 
-## What is Travel Rescue?
+## The idea in one minute
 
-The **inverse of luggage-storage platforms** — on-demand rental of pre-packed emergency "rescue kit" bags for
-travellers who lose access to their belongings. This console is the back office for the whole
-multi-tenant, white-label platform. Full product context lives in the canonical repo.
+**The problem.** Millions of bags go astray every year, and the traveller standing at an
+empty carousel has the same problem every time: nothing to wear tonight, nothing to brush
+their teeth with, and a day of shopping ahead of them. The cause varies — the airline lost
+it, it was stolen while they looked the other way, it went over the side of a boat — the
+moment doesn't.
 
-## Screenshots
+**The answer.** A sealed, ready-packed rescue kit — clothes in their size, new toiletries,
+a charger, a bag — waiting at a café, hotel or locker nearby, or delivered, in about twenty
+minutes. When the luggage turns up, they reseal the kit and drop it at any point and the
+deposit comes back. Or they keep it and pay its full value. Nobody has to decide at the
+worst moment of their trip.
 
-> Captured from the running console against the **live seeded Convex backend** (real data).
+**Why it can work.** Brands pay for a place in the kits, tier by tier — a captive,
+high-intent customer opening their product at exactly the moment they need it. And the hard
+part, a network of lockers and partner shops in every city, already exists: a luggage-storage
+network could carry the kits on shelves it already has, for the same travellers.
+
+## What this repository is
+
+The back office for an operator and its brand partners, in one Next.js console. What a person
+sees depends on what they are allowed to do: every page and every action is checked against
+their permissions, in the browser and again on the server.
+
+- **Reservations and money:** search, timelines, refunds, deposit releases and overrides —
+  each money action behind a permission and a confirmation.
+- **Network:** rescue points and nodes, stock and custody, couriers and servicers, reviews.
+- **Catalogue and brands:** the four kit tiers, their items and variations, sponsored
+  placements, and a brand portal where a partner sees only its own products and figures.
+- **Business settings:** fees and payouts, markets and geofences, protection plans, the white-label
+  theme, and the payment provider — one at a time, switched with a confirmation.
+- **People:** invite someone with a role; they create their own account with that address and
+  accept. Nobody can give themselves a role, or hand out a permission they don't hold.
+- **Integrations:** third-party keys entered here, read only on the server, with deployment checks.
+
+## Screens
 
 ![Overview](./docs/screenshots/01-overview.png)
 
-| Reservations + money actions | Integrations (your API keys) |
+| Reservations | Payments |
 |:---:|:---:|
-| ![Reservations](./docs/screenshots/02-reservations.png) | ![Integrations](./docs/screenshots/03-integrations.png) |
-| **Payments — single active provider** | **Fees & payouts (multi-party splits)** |
-| ![Payments](./docs/screenshots/04-payments.png) | ![Fees](./docs/screenshots/05-fees.png) |
-| **Providers (spot/agent/driver/servicer)** | **White-label theme editor** |
-| ![Providers](./docs/screenshots/06-providers.png) | ![White-label](./docs/screenshots/07-white-label.png) |
-| **Markets — countries + geofenced regions** | **Roles & access (RBAC)** |
-| ![Markets](./docs/screenshots/08-markets.png) | ![Roles](./docs/screenshots/09-roles.png) |
-| **Monetization (discounts · referrals · subs)** | **Audit log** |
-| ![Monetization](./docs/screenshots/10-monetization.png) | ![Audit](./docs/screenshots/11-audit.png) |
+| ![Reservations](./docs/screenshots/02-reservations.png) | ![Payments — one provider at a time](./docs/screenshots/04-payments.png) |
+| **Users and invitations** | **Brand portal** |
+| ![Users and invitations](./docs/screenshots/12-users.png) | ![Brand portal](./docs/screenshots/13-brand-portal.png) |
+| **White-label theme** | **Markets** |
+| ![White-label theme](./docs/screenshots/07-white-label.png) | ![Markets and geofences](./docs/screenshots/08-markets.png) |
 
-## Features (live)
-
-- 📊 **Overview KPIs** — reservations, revenue (multi-currency), spots/regions, deposit exposure, active provider.
-- 🧾 **Reservations** — table + detail with **refund**, **release deposit**, and **status override** (state-machine checked), full payment ledger.
-- 🔑 **Integrations (E6)** — enter your own API keys (payments, maps, email, push, AI). Secrets are **encrypted at rest** and never returned to the browser. No code, no redeploy.
-- 💰 **Payments (E5)** — pick the active provider: **Lemon Squeezy (Merchant of Record)** / Stripe / PayPal. **Exactly one active per tenant** — switching disables the others (no duplicate payouts).
-- 🪙 **Fees & payouts (E11)** — set the cut for every role (handler / returner / driver legs / storage / servicer / platform / brand) as **% (bps) or flat**, with a live payouts ledger. Backs the multi-party economy in [`ECOSYSTEM-FLOWS.md`](https://github.com/plinkdev1/rebound-customer/blob/main/docs/ECOSYSTEM-FLOWS.md).
-- 👥 **Providers (E10)** — directory of **spots / agents / drivers / servicers** with capabilities, ratings and status.
-- 🏷️ **Monetization (E5/E11)** — discount codes, referrals & subscriptions (the Lemon Squeezy capability set).
-- 🧾 **Audit log** — every privileged action, attributable + timestamped.
-- 🌐 **16 languages** — sidebar language picker (persists; Arabic RTL-aware) with localized navigation.
-- 🎨 **White-label (E1)** — edit brand tokens (colours, button shape) with a live preview; writes to `tenants.theme`, and the apps reskin at runtime.
-- 🌍 **Markets (E8)** — toggle countries on/off and add cities/regions with **polygonal geofences** on demand.
-- 🔐 **Roles & access (E4)** — system roles + tenant-defined custom roles with a permission catalogue; enforced server-side on every mutation.
-
-## Tech stack
-
-Next.js App Router · Tailwind CSS (Travel Rescue tokens) · Convex (`convex/react`, shared real-time
-backend) · TypeScript. The satellite will consume the published `@rebound/api` for end-to-end
-type-safety once it ships (Phase 4 finalise); today it calls the shared deployment by reference.
-
-## Getting started
-
-> **Standing up a tenant (B2B)?** See [`docs/SETUP.md`](docs/SETUP.md) — point the console at your backend,
-> then configure white-label, the single payment provider, keys, markets, fees, RBAC. Rollout cadence: the
-> **30/60/90 Launch Playbook** in the `rebound-ecosystem` bundle.
+## Run it
 
 ```bash
-# 1) Start the canonical backend (from the rebound-customer repo):
-#    CONVEX_AGENT_MODE=anonymous pnpm --filter @rebound/backend dev   # serves http://127.0.0.1:3210
-#    pnpm --filter @rebound/backend seed
-
-# 2) Run the console (this repo):
-pnpm install
-NEXT_PUBLIC_CONVEX_URL=http://127.0.0.1:3210 pnpm dev   # http://localhost:3000 — e-mailed links point here locally
+npm install
+NEXT_PUBLIC_CONVEX_URL=http://127.0.0.1:3210 npm run dev     # against a local backend
+npm run typecheck
 ```
 
-**Signing in.** Staff sign in with an e-mail address and a password or an e-mailed link (Google and
-Apple appear when the backend has credentials for them). Access comes from an invitation only: the
-first owner is invited from the command line (`npx convex run bootstrap:inviteOwner '{"email":"…"}'`
-in `travel-rescue-customer/packages/backend`), and owners invite everyone else from **Users &
-access**. What each person sees follows their **permissions**, not role names (`lib/routes.ts`); a
-page outside their role says so. The console never tells the backend who is using it — the backend
-works that out from the session on every call and checks the permission again.
+The backend runs from [travel-rescue-customer](https://github.com/plinkdev1/travel-rescue-customer).
+Create the first owner there with
+`npx convex run bootstrap:inviteOwner '{"email":"you@example.com"}'`; its
+`node e2e/live/admin.cjs` signs in, invites, and runs the money actions in a real browser.
+The typed API in [`lib/api.ts`](./lib/api.ts) wraps a generated file — never edit that by hand.
 
-## Scripts
+## The platform
 
-| Command | Description |
-|---------|-------------|
-| `pnpm dev` | Run the console (Next dev server) |
-| `pnpm build` | Production build |
-| `pnpm typecheck` | `tsc --noEmit` |
-| `pnpm release` | Build a versioned source ZIP into `releases/` |
+One Convex backend, owned by [travel-rescue-customer](https://github.com/plinkdev1/travel-rescue-customer), and the
+apps around it. Each app is its own repository and talks to the backend through one typed
+API file generated from the backend (261 public functions).
 
-## License
+| Repository | For | Built with | What it does |
+|---|---|---|---|
+| [travel-rescue-customer](https://github.com/plinkdev1/travel-rescue-customer) | Travellers | Expo (iOS · Android · web) | customer app + backend |
+| [travel-rescue-partner](https://github.com/plinkdev1/travel-rescue-partner) | Rescue points: spot owners, agents, hosts | Expo (mobile) | rescue points |
+| [travel-rescue-driver](https://github.com/plinkdev1/travel-rescue-driver) | Couriers | Expo (mobile) | delivery and returns |
+| [travel-rescue-servicer](https://github.com/plinkdev1/travel-rescue-servicer) | Service partners | Expo (mobile) | inspection and refurbishment |
+| **travel-rescue-admin** (this repo) | Operators and brand partners | Next.js (web) | Admin and brand console |
+| [travel-rescue-internal-ops](https://github.com/plinkdev1/travel-rescue-internal-ops) | Platform staff | Vite (web) | Internal operations console |
+| [travel-rescue-operator-toolkit](https://github.com/plinkdev1/travel-rescue-operator-toolkit) | New operators | Vite (web) | Operator toolkit |
+| [travel-rescue-website](https://github.com/plinkdev1/travel-rescue-website) | Visitors | Vite (web) | two editions |
 
-Proprietary — © 2026. No third-party trademarks or third-party brand IP are used.
+The same apps ship as a second brand, **Rebound**, in
+[rebound-ecosystem-bundle](https://github.com/plinkdev1/rebound-ecosystem-bundle); everything visual comes from the
+tenant's theme, so a new edition is configuration, not a fork. The whole family, with a
+screenshot tour of every surface, is in [travel-rescue-ecosystem](https://github.com/plinkdev1/travel-rescue-ecosystem).
 
-## 🎥 Walkthrough
+## Where it stands
 
-A screen recording of the main flows is committed at
-[`docs/videos/admin-walkthrough.webm`](docs/videos/admin-walkthrough.webm) (2.8M). GitHub shows a **View raw**
-download for `.webm` files — click through to download and play. _(Optional: host it on YouTube/Loom and paste the
-link in the table below for an inline player.)_
+What is verified:
 
-| Demo | What it shows | Hosted |
-|---|---|---|
-| **Admin & Merchant console** | Sign in → **Nodes & trust** → **Catalogue & pricing** → **Custody audit** → **Protection claims** → **Deployment & features** (shape A/B/C + flags) | _(add link)_ |
+- The backend's 279 tests in 58 files run in memory with `convex-test`, and the type
+  checker passes in every app.
+- Real browser journeys drive the customer, partner, driver, servicer and admin apps against a
+  local backend: sign in, invitations, hand-overs, deliveries, inspections, money actions.
+- Sign-in is real (Convex Auth): every function finds the caller from the session, never from
+  an argument; each app has its own sign-in; staff join by invitation only.
 
-## 📄 Ownership & license
+What is not done yet, on purpose and in writing
+([audit](https://github.com/plinkdev1/travel-rescue-customer/blob/main/docs/AUDIT-2026-11.md)):
 
-Proprietary software. Intellectual property is **retained by [Developer]**; **[Client]** holds a
-**perpetual license** to run, modify, and deploy it (see [`LICENSE`](LICENSE)). Your deployment, data,
-keys, and branding are yours. The builder's involvement ends at handover; ongoing support is a separate,
-optional contract. Full statement: [`docs/OWNERSHIP.md`](docs/OWNERSHIP.md).
+- **Payments are simulated.** Stripe Connect is the proposed provider, pending the owner's
+  decision; exactly one provider is ever active per operator.
+- **Third-party keys are obfuscated, not encrypted**, in the Integrations table. Real
+  encryption comes before any real key is stored.
+- Tenant separation and money handling are being hardened in the order the audit sets.
 
-## Status & roadmap
+## Ownership
 
-**operator console — feature-complete PoC** (v0.14.1). Part of the Travel Rescue ecosystem — the full, canonical status register (what's shipped ecosystem-wide and the standards/hardening backlog) lives in **`rebound-customer/ROADMAP.md`**.
-
-- **Shipped here:** reservations, fees & payouts, payments-provider selector, integrations/keys, white-label editor, markets, RBAC, audit, and the v2 consoles (nodes, catalogue, custody audit, protection claims, deployment).
-- **Ahead (tracked centrally):** real auth, real payment capture, native mobile builds, and the trust/safety/compliance + testing/docs hardening backlog.
+© 2026 [plinkdev1](https://github.com/plinkdev1). All rights reserved. Shared for evaluation as a proof of concept;
+no licence to use, copy or deploy it is granted without written permission. Brand names inside
+the kits are fictional stand-ins. Payment-scheme and other third-party marks belong to their
+owners and appear only to show accepted payment methods.

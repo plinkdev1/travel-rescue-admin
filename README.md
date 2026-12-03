@@ -6,8 +6,7 @@
 
 **Reservations and money, partners and stock, brands and catalogue, payments, markets, roles — every page checked against the signed-in person's permissions.**
 
-![version](https://img.shields.io/badge/version-0.15.0--dev.2-FF5A1F)
-![status](https://img.shields.io/badge/status-proof%20of%20concept-141414)
+![status](https://img.shields.io/badge/status-proof%20of%20concept-FF5A1F)
 ![role](https://img.shields.io/badge/role-Satellite%20%C2%B7%20Next.js-6B6862)
 ![backend tests](https://img.shields.io/badge/backend%20tests-279%20tests-1E8A5F)
 

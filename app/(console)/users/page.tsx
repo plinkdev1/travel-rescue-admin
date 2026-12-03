@@ -38,10 +38,11 @@ const STATUS_TONE = { active: "success", disabled: "danger", erased: "neutral" }
  * the backend against the signed-in person's own permissions.
  */
 export default function Users() {
-  const { me } = useConsole();
+  const { me, can } = useConsole();
   const { results: users, status, loadMore } = usePaginatedQuery(api.admin.listUsersPaged, {}, { initialNumItems: 25 });
   const invitations = useQuery(api.invitations.list, {});
-  const customRoles = useQuery(api.admin.listRoles, {});
+  // Custom roles are listed only to someone who may read them (roles:manage).
+  const customRoles = useQuery(api.admin.listRoles, can("roles:manage") ? {} : "skip");
   const invite = useMutation(api.invitations.create);
   const resend = useMutation(api.invitations.resend);
   const revoke = useMutation(api.invitations.revoke);

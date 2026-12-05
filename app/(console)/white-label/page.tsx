@@ -24,10 +24,10 @@ function ColorField({ label, value, onChange }: { label: string; value: string; 
 function Editor({ initialTokens, initialButton, brandName }: { initialTokens: Record<string, string>; initialButton: ButtonStyle; brandName: string }) {
   const update = useMutation(api.admin.updateTheme);
   const { run, busy, error, notice } = useRun();
-  const [primary, setPrimary] = useState(initialTokens["brand/primary"] ?? "#4F46E5");
-  const [cta, setCta] = useState(initialTokens["brand/cta"] ?? "#5B52F0");
-  const [plum, setPlum] = useState(initialTokens["accent/plum"] ?? "#5C1A46");
-  const [lavender, setLavender] = useState(initialTokens["surface/lavender"] ?? "#ECEAFE");
+  const [primary, setPrimary] = useState(initialTokens["brand/primary"] ?? "#FF5A1F");
+  const [cta, setCta] = useState(initialTokens["brand/cta"] ?? "#141414");
+  const [plum, setPlum] = useState(initialTokens["accent/plum"] ?? "#2A2420");
+  const [lavender, setLavender] = useState(initialTokens["surface/lavender"] ?? "#FFF1E9");
   const [button, setButton] = useState<ButtonStyle>(initialButton);
 
   const radius = button === "pill" ? 999 : button === "rounded" ? 16 : 6;

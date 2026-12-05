@@ -10,11 +10,11 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        brand: { DEFAULT: "#4F46E5", cta: "#5B52F0", pressed: "#4338CA", on: "#FFFFFF" },
-        plum: "#5C1A46",
-        lavender: "#ECEAFE",
-        ink: "#16161A",
-        subtle: "#6E7079",
+        brand: { DEFAULT: "#FF5A1F", cta: "#141414", pressed: "#E2480F", on: "#FFFFFF" },
+        plum: "#2A2420",
+        lavender: "#FFF1E9",
+        ink: "#141414",
+        subtle: "#6B6862",
         line: "#E7E8EE",
         canvas: "#F6F7FB",
         success: { DEFAULT: "#1E8A5F", bg: "#CDEFD8" },
@@ -22,7 +22,7 @@ const config: Config = {
         amber: "#F4A52A",
       },
       fontFamily: {
-        sans: ['"Hanken Grotesk"', "-apple-system", "BlinkMacSystemFont", "Segoe UI", "Roboto", "sans-serif"],
+        sans: ['"Inter Tight"', "-apple-system", "BlinkMacSystemFont", "Segoe UI", "Roboto", "sans-serif"],
       },
       borderRadius: { card: "20px", tile: "16px", pill: "999px" },
       boxShadow: {
